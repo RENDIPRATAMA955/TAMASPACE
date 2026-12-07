@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050711">
+<meta name="description" content="Peringkat seluruh member PRATAMA SPACE.">
+<title>Peringkat Member — PRATAMA SPACE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/core/style.css">
+<link rel="stylesheet" href="styles/layout/chrome.css">
+<link rel="stylesheet" href="styles/core/multipage.css">
+<link rel="stylesheet" href="styles/layout/app-shell.css?v=111-topbar-fix">
+<link rel="stylesheet" href="styles/effects/liquid-glass.css?v=127-rounded-navigation">
+<link rel="stylesheet" href="styles/pages/community/community.css">
+<link rel="stylesheet" href="styles/pages/finance/smiles-guide.css">\n<link rel="stylesheet" href="styles/pages/community/ranking.css">
+<script src="scripts/core/page-navigation.js"></script>
+<script src="scripts/core/app-shell.js?v=111-topbar-fix" defer></script>
+<script src="scripts/services/auth-gate.js"></script>
+<script src="scripts/core/i18n.js" defer></script>
+</head>
+<body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="stars" aria-hidden="true"></div>
+<header class="topbar"><a class="wordmark" href="index.html">PRATAMA <span>SPACE</span><small>PERSONAL LEARNING SPACE</small></a></header>
+<main class="as-page ranking-page" id="memberRanking">
+  <a class="ranking-back" href="index.html">← Kembali ke Beranda</a>
+  <p class="as-kicker">COMMUNITY / LEADERBOARD</p>
+  <h1 class="as-title">Peringkat <em>Member.</em></h1>
+  <p class="as-lead">Apresiasi untuk setiap langkah belajar. Peringkat diperbarui berdasarkan total poin kuis.</p>
+  <section class="ranking-podium-panel" aria-labelledby="rankingPodiumTitle">
+    <div class="ranking-panel-head"><div><span class="ranking-overline">TOP PERFORMERS</span><h2 id="rankingPodiumTitle">Tiga teratas</h2></div><span class="ranking-total" id="rankingTotal">— MEMBER</span></div>
+    <div class="ranking-podium" id="rankingPodium"><div class="ranking-loading">Memuat peringkat member…</div></div>
+  </section>
+  <section class="ranking-list-panel" aria-labelledby="rankingListTitle">
+    <div class="ranking-panel-head"><div><span class="ranking-overline">ALL MEMBERS</span><h2 id="rankingListTitle">Daftar peringkat</h2></div><span class="ranking-updated" id="rankingUpdated">LIVE DATA</span></div>
+    <div class="ranking-list-head"><span>POSISI</span><span>MEMBER</span><span>POIN</span></div>
+    <ol class="ranking-list" id="rankingList"><li class="ranking-loading">Mengambil data…</li></ol>
+  </section>
+  <p class="ranking-privacy">Nama dan ID ditampilkan secara tersamar untuk menjaga privasi member.</p>
+  <section class="as-card smiles-guide ranking-guide" aria-labelledby="rankingGuideTitle">
+    <div class="smiles-hero">
+      <div>
+        <span class="smiles-eyebrow">PANDUAN POIN · MEMBER</span>
+        <h3 id="rankingGuideTitle">Cara mendapatkan poin</h3>
+        <p class="smiles-intro">Kumpulkan poin dengan menyelesaikan kuis di PRATAMA SPACE. Semakin konsisten kamu menjawab dengan benar, semakin tinggi posisi peringkatmu.</p>
+      </div>
+      <div class="ranking-guide-symbol" aria-hidden="true">✦</div>
+    </div>
+    <details>
+      <summary><span class="smiles-step-no">01</span> Jawab soal dengan benar</summary>
+      <p>Setiap satu jawaban benar memberikan <strong>+10 poin</strong>. Kerjakan kuis pada fitur belajar untuk mulai mengumpulkan poin.</p>
+    </details>
+    <details>
+      <summary><span class="smiles-step-no">02</span> Pertahankan jawaban beruntun</summary>
+      <p>Setiap mencapai 5 jawaban benar berturut-turut, kamu mendapatkan bonus tambahan <strong>+5 poin</strong>.</p>
+    </details>
+    <details>
+      <summary><span class="smiles-step-no">03</span> Naikkan posisi peringkat</summary>
+      <p>Total poin yang terkumpul tersimpan pada akun dan menjadi dasar perhitungan level serta posisi di leaderboard. Poin lebih tinggi menempatkanmu di peringkat lebih atas.</p>
+    </details>
+    <div class="smiles-note"><strong>Perlu diingat:</strong> Jawaban salah tidak menambah poin dan memutus streak. Pastikan kamu menggunakan akun yang sama agar progres poin tersinkron ke leaderboard.</div>
+  </section>
+  <p class="ranking-status" id="rankingStatus" role="status" aria-live="polite"></p>
+</main>
+<footer><span>© <span id="year"></span> PRATAMA SPACE — Rendi Pratama</span><a href="index.html">Kembali ke beranda ↑</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="scripts/services/supabase-config.js" defer></script>
+<script src="scripts/features/community/ranking.js" defer></script>
+<script src="scripts/core/chrome.js" defer></script>
+</body>
+</html>

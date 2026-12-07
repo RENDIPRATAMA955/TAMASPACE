@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#050711">
+ <meta name="description" content="Latihan trading crypto, forex, dan gold dengan candle historis dari penyedia data resmi.">
+ <title>Market Bar Replay — PRATAMA SPACE</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="styles/core/style.css">
+ <link rel="stylesheet" href="styles/layout/chrome.css">
+ <link rel="stylesheet" href="styles/core/multipage.css">
+ <link rel="stylesheet" href="styles/layout/app-shell.css?v=106-draggable-bubble"><link rel="stylesheet" href="styles/effects/liquid-glass.css?v=127-rounded-navigation">
+ <link rel="stylesheet" href="styles/pages/finance/crypto-replay.css">
+ <script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
+ <script>window.LightweightCharts||document.write('<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"><\/script>');</script>
+ <script>window.LightweightCharts||document.write('<script src="https://fastly.jsdelivr.net/npm/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"><\/script>');</script>
+ <script>window.LightweightCharts||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/lightweight-charts/4.2.2/lightweight-charts.standalone.production.js"><\/script>');</script>
+ <script src="scripts/core/app-shell.js?v=106-draggable-bubble" defer></script>
+ <script src="scripts/core/sound-manager.js" defer></script>
+ <script src="scripts/core/chrome.js" defer></script>
+ <script src="data/configuration/forex-api-config.js" defer></script>
+ <script src="data/configuration/idr-api-config.js" defer></script>
+ <script src="scripts/features/finance/crypto-replay.js" defer></script>
+ <link rel="stylesheet" href="styles/pages/finance/replay-enhancements.css">
+ <link rel="stylesheet" href="styles/pages/finance/replay-terminal.css">
+<link rel="stylesheet" href="styles/pages/finance/replay-fullscreen.css">
+ <script src="scripts/features/finance/replay-enhancements.js" defer></script>
+ <script src="scripts/features/finance/replay-terminal.js" defer></script>
+</head>
+<body>
+ <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="stars" aria-hidden="true"></div>
+ <header class="topbar"><a class="wordmark" href="index.html">PRATAMA <span>SPACE</span><small>PERSONAL LEARNING SPACE</small></a></header>
+ <main class="replay-page">
+  <a class="replay-back" href="index.html">← Kembali ke Beranda</a>
+  <div class="replay-heading"><div><span class="crypto-eyebrow">BINANCE SPOT + FUTURES · VIRTUAL P/L</span><h1>Market Bar Replay</h1><p>Satu daftar instrumen untuk Crypto, Forex, dan Gold. Sumber candle mengikuti penyedia masing-masing; tidak ada order sungguhan yang dikirim.</p></div><div class="replay-heading-side"><div class="replay-top-pnl"><span>FLOATING P/L</span><strong id="paperTopPnl">—</strong><small id="paperTopPositions">0 posisi terbuka</small></div><span class="replay-status" id="dataStatus"><i></i> Menunggu data</span></div></div>
+  <div class="terminal-layout">
+   <div class="terminal-main">
+  <section class="replay-panel replay-config" aria-label="Pengaturan market">
+   <label>Instrumen<select id="symbolSelect">
+    <optgroup label="Crypto · Binance Spot"><option value="BTCUSDT">BTC/USDT</option><option value="ETHUSDT">ETH/USDT</option></optgroup>
+    <optgroup label="Forex · Historical Cross Rate"><option value="USD_IDR">USD/IDR</option><option value="JPY_IDR">JPY/IDR</option></optgroup>
+    <optgroup label="Gold · Binance Futures"><option value="XAU_USD">XAU/USD</option></optgroup>
+   </select></label>
+   <label>Timeframe<select id="intervalSelect"><option value="1m">1 menit</option><option value="5m">5 menit</option><option value="15m">15 menit</option><option value="30m">30 menit</option><option value="1h">1 jam</option><option value="4h">4 jam</option><option value="1d">1 hari</option></select></label>
+   <label>Mulai dari tanggal<input id="startDate" type="date"></label>
+   <button class="replay-primary" id="loadData" type="button">Muat candle</button>
+  </section>
+  <details class="replay-start-options">
+   <summary><span><strong>Titik mulai Replay</strong><small id="replayStartSummary">Mengikuti tanggal yang dipilih</small></span><span class="replay-options-toggle">Pengaturan lanjutan <b>＋</b></span></summary>
+   <div class="replay-start-grid">
+    <label class="replay-mode-field">Metode<select id="replayStartMode"><option value="date">Tanggal terpilih</option><option value="datetime">Tanggal + jam</option><option value="chart">Pilih dari chart</option><option value="bars">Mundur dari candle terakhir</option><option value="first">Candle pertama tersedia</option><option value="last">Candle terakhir tersedia</option></select></label>
+    <label id="replayTimeField" hidden>Jam mulai<input id="replayStartTime" type="time" value="00:00"></label>
+    <label id="replayBarsField" hidden>Mundur<select id="replayBarsBack"><option value="10">10 candle</option><option value="20">20 candle</option><option value="50">50 candle</option><option value="100" selected>100 candle</option><option value="200">200 candle</option><option value="500">500 candle</option></select></label>
+    <button class="replay-control" id="pickReplayStart" type="button" hidden>⌖ Pilih candle di chart</button>
+    <p class="replay-start-hint">Tanggal dan jam menggunakan waktu Jepang (JST). Pilihan candle mengikuti data yang sudah dimuat.</p>
+   </div>
+  </details>
+  <section class="replay-panel chart-panel">
+   <div class="chart-topline"><div><strong id="chartSymbol">BTC/USDT</strong><span id="chartInterval">1 menit</span></div><span class="chart-price" id="currentPrice">—</span></div>
+   <div class="chart-toolbar chart-main-tools" aria-label="Alat grafik"><span>CHART</span><button id="chartFullscreen" class="chart-tool chart-fullscreen-tool icon-tool" type="button" aria-pressed="false" aria-label="Buka chart layar penuh" title="Fullscreen">⛶</button><button id="zoomIn" class="chart-tool icon-tool" type="button" aria-label="Zoom in" title="Zoom in">＋</button><button id="zoomOut" class="chart-tool icon-tool" type="button" aria-label="Zoom out" title="Zoom out">−</button><button id="resetView" class="chart-tool icon-tool" type="button" aria-label="Reset tampilan" title="Reset tampilan">⟲</button><button id="crosshairToggle" class="chart-tool icon-tool is-active" type="button" aria-label="Crosshair" title="Crosshair">⌖</button><button id="drawHorizontal" class="chart-tool icon-tool" type="button" aria-label="Garis horizontal" title="Garis horizontal">―</button><button id="clearDrawings" class="chart-tool icon-tool" type="button" aria-label="Hapus garis horizontal" title="Hapus garis horizontal">⌫</button></div><div class="chart-toolbar chart-indicators" aria-label="Indikator"><span>INDIKATOR</span><button class="chart-tool" data-indicator="ema9" type="button">EMA 9</button><button class="chart-tool" data-indicator="ema21" type="button">EMA 21</button><span class="chart-toolbar-spacer"></span><span>SKALA</span><button id="autoScale" class="chart-tool is-active" type="button">Auto</button><button class="chart-tool" data-scale-mode="normal" type="button">Linear</button><button class="chart-tool" data-scale-mode="log" type="button">Log</button></div><div id="replayChart" class="replay-chart" role="img" aria-label="Grafik candlestick historis market"></div>
+   <div class="replay-controls"><button id="enterReplay" class="replay-primary" type="button">▶ Mulai Replay</button><button id="returnLive" class="replay-control" type="button" disabled>Kembali Live</button><button id="stepBack" class="replay-control" type="button" aria-label="Satu candle sebelumnya">−1</button><button id="playPause" class="replay-primary" type="button">▶ Putar</button><button id="stepForward" class="replay-control" type="button" aria-label="Satu candle berikutnya">+1</button><label class="speed-control">Kecepatan<select id="speedSelect"><option value="1000">1×</option><option value="500">2×</option><option value="200">5×</option><option value="80">10×</option></select></label></div>
+   <div class="replay-progress"><span id="progressLabel">Belum ada candle</span><input id="replayRange" type="range" min="0" max="0" value="0" step="1" aria-label="Posisi candle replay"></div>
+  </section>
+  <section class="replay-stats">
+   <article class="replay-panel"><span class="replay-stat-label">Candle aktif</span><strong id="candleCount">0 / 0</strong><small id="candleTime">—</small></article>
+   <article class="replay-panel"><span class="replay-stat-label">Harga terakhir</span><strong id="statPrice">—</strong><small>Harga penutupan candle aktif</small></article>
+   <article class="replay-panel"><span class="replay-stat-label">Sumber data</span><strong id="dataProvider">Binance Spot</strong><small id="dataProviderNote">Data publik · OHLCV</small></article>
+  </section>
+  <p class="replay-note" id="replayMessage" role="status">Pilih instrumen, timeframe, dan tanggal, lalu muat candle untuk memulai.</p>
+  <p class="replay-disclaimer">Mode latihan. BTC/USDT dan ETH/USDT menggunakan Binance Spot. USD/IDR memakai pasangan USDT/IDR Binance Spot, yaitu kurs stablecoin ke rupiah, bukan kurs bank. XAU/USD memakai kontrak perpetual XAUUSDT Binance Futures yang mengikuti harga emas, bukan harga spot murni, dan bisa menyimpang saat pasar emas tutup.</p>
+   </div>
+   <aside class="terminal-watchlist" aria-label="Daftar instrumen">
+    <div class="terminal-side-head"><div><span class="terminal-kicker">MARKET WATCH</span><strong>Instrumen</strong></div><span class="terminal-live-dot">● DATA</span></div>
+    <div class="terminal-watch-group"><span>CRYPTO · SPOT</span>
+     <button class="terminal-symbol is-active" type="button" data-terminal-symbol="BTCUSDT"><span><b>BTC</b><small>Bitcoin / USDT</small></span><em>BTC/USDT</em></button>
+     <button class="terminal-symbol" type="button" data-terminal-symbol="ETHUSDT"><span><b>ETH</b><small>Ethereum / USDT</small></span><em>ETH/USDT</em></button>
+    </div>
+    <div class="terminal-watch-group"><span>FOREX · REFERENCE</span>
+     <button class="terminal-symbol" type="button" data-terminal-symbol="USD_IDR"><span><b>USD</b><small>US Dollar / Rupiah</small></span><em>USD/IDR</em></button>
+    </div>
+    <div class="terminal-watch-group"><span>METAL · FUTURES</span>
+     <button class="terminal-symbol" type="button" data-terminal-symbol="XAU_USD"><span><b>XAU</b><small>Gold / US Dollar</small></span><em>XAU/USD</em></button>
+    </div>
+    <div class="terminal-side-note"><strong>Workspace</strong><p>Ganti instrumen dari daftar ini. Chart dan data akan mengikuti sumber market yang tersedia.</p></div>
+   </aside>
+  </div>
+ </main>
+ <footer><span>© <span id="year"></span> PRATAMA SPACE — Rendi Pratama</span><a href="index.html">Kembali ke beranda ↑</a></footer>
+</body>
+</html>

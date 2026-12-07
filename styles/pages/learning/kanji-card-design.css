@@ -1,0 +1,54 @@
+/* PRATAMA SPACE — tampilan kartu Flashcard.
+   Dimuat setelah kanji-learning.css di flashcards.html, hanya mengubah gaya (bukan isi). */
+
+.study-panel .flashcard-face {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 14px;
+  width: 100%; min-height: 340px; margin: 16px 0 14px; padding: 22px 20px 18px;
+  border: 1px solid transparent; border-radius: 26px; color: #f4f7ff; text-align: center;
+  background:
+    radial-gradient(120% 70% at 50% 0%, #6f8cff2e, transparent 60%),
+    radial-gradient(70% 50% at 100% 100%, #a38cff1f, transparent 70%),
+    linear-gradient(#101c34, #0a1224) padding-box,
+    linear-gradient(150deg, #7fdcff77, #a38cff33 45%, #ffffff12) border-box;
+  box-shadow: 0 18px 40px -18px #000c, 0 0 0 1px #ffffff05 inset;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Garis cahaya tipis di tepi atas */
+.study-panel .flashcard-face::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 24% auto; height: 1px; left: 24%; right: 24%; bottom: auto;
+  border: 0; border-radius: 0; background: linear-gradient(90deg, transparent, #9fd8ffcc, transparent); opacity: .9;
+}
+.study-panel .flashcard-face::after { content: none; }
+
+/* Urutan tetap: label di atas, isi di tengah, bacaan, petunjuk di dasar kartu */
+#flashLabel { order: 1; padding: 5px 13px; border: 1px solid #8fcaff2e; border-radius: 99px; background: #7fdcff14; color: #a9dcff; font-size: .58rem; font-weight: 800; letter-spacing: .18em; }
+#flashCharacter { order: 2; flex: 1; display: grid; place-items: center; width: 100%; margin: 4px 0;
+  font-family: "Hiragino Mincho ProN", "Hiragino Sans", "Noto Serif JP", "Noto Sans JP", "Yu Mincho", "Yu Gothic", "Meiryo", serif;
+  font-size: clamp(5.5rem, 28vw, 8.5rem); font-weight: 500; line-height: 1.05; letter-spacing: 0;
+  text-shadow: 0 0 34px #7fa8ff66, 0 2px 0 #0006; }
+.flash-readings { order: 3; width: 100%; margin: 0; padding: 4px 0 0; border: 0; background: none; text-align: left; }
+#flashHint { order: 4; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 99px; background: #ffffff0a; color: #8fa3c2; font-size: .64rem; }
+
+/* Sisi arti: teks arti lebih kecil dan rapi, bukan huruf raksasa */
+.study-panel .flashcard-face:has(.flash-readings:not([hidden])) #flashCharacter {
+  flex: 0 0 auto; margin: 10px 0 6px; font-family: inherit; font-size: clamp(1.9rem, 9vw, 2.6rem); font-weight: 750; line-height: 1.2;
+  letter-spacing: -.02em; text-wrap: balance;
+  background: linear-gradient(135deg, #ffffff, #b9dcff 60%, #c9b9ff); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
+}
+.flash-readings p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 8px; padding: 10px 13px; border: 1px solid #ffffff12; border-left: 3px solid #7fdcff; border-radius: 12px; background: #ffffff08; color: #e6f1ff; font-size: .82rem; line-height: 1.5; }
+.flash-readings p + p { border-left-color: #a38cff; }
+.flash-readings small { display: block; margin-top: 12px; padding-top: 10px; border-top: 1px dashed #ffffff1c; color: #9fb4d2; font-size: .7rem; line-height: 1.7; text-align: center; }
+
+/* Tombol di bawah kartu */
+.flash-controls { gap: 8px; flex-wrap: nowrap; }
+.flash-controls button { min-width: 0; padding: 10px 6px; white-space: nowrap; font-size: .66rem; font-weight: 600; border-radius: 13px; background: #ffffff09; }
+.recall-controls { flex-direction: row; gap: 10px; margin-top: 10px; }
+.recall-again, .recall-known { min-height: 50px; border-radius: 15px; font-size: .78rem; font-weight: 700; }
+.recall-again { border-color: #ed8d9c44; background: #ed8d9c10; color: #ffb9c4; }
+.recall-known { border-color: #5ee0b366; background: linear-gradient(135deg, #3fd6a42e, #3fd6a412); color: #b4f5da; box-shadow: 0 8px 22px -12px #3fd6a4aa; }
+
+@media (max-width: 360px) {
+  .study-panel .flashcard-face { min-height: 310px; padding: 18px 14px 14px; }
+  .flash-controls button { font-size: .6rem; }
+}

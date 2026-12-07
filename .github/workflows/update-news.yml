@@ -1,0 +1,27 @@
+name: Perbarui berita
+on:
+  schedule: [{ cron: '17 */6 * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/automation/update-news.mjs
+      - name: Simpan jika ada perubahan
+        run: |
+          git config user.name "pratama-space-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/berita.json
+          if git diff --cached --quiet; then echo "Tidak ada berita baru"; else
+            git commit -m "Perbarui berita otomatis" && git push
+            # push oleh GITHUB_TOKEN tidak memicu workflow lain, jadi situs diterbitkan ulang secara eksplisit
+            gh workflow run deploy-pages.yml --ref main
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}

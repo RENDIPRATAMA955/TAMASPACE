@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050711">
+<meta name="description" content="Kosakata bahasa Jepang JLPT N5 dengan flashcard, quiz, dan pengulangan berjarak.">
+<title>Kosakata — PRATAMA SPACE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/layout/chrome.css"><link rel="stylesheet" href="styles/pages/learning/kanji-learning.css">
+<link rel="stylesheet" href="styles/core/multipage.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="styles/layout/app-shell.css?v=106-draggable-bubble"><link rel="stylesheet" href="styles/effects/liquid-glass.css?v=127-rounded-navigation">
+<script src="data/vocabulary/vocab-n5-data.js" defer></script>
+<script src="data/vocabulary/vocab-n4-data.js" defer></script>
+<script src="scripts/features/learning/vocab.js" defer></script>
+<script src="scripts/core/chrome.js" defer></script><script src="scripts/core/app-shell.js?v=106-draggable-bubble" defer></script>
+<script src="scripts/core/i18n.js" defer></script><script src="scripts/core/sound-manager.js" defer></script><script src="scripts/services/auth-gate.js"></script></head>
+<body class="kanji-page">
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="stars" aria-hidden="true"></div>
+<header class="topbar">
+ <a class="wordmark" href="index.html">PRATAMA <span>SPACE</span><small>PERSONAL LEARNING SPACE</small></a>
+ 
+</header>
+<main class="kanji-shell">
+  <section class="kanji-hero kanji-hero-compact">
+    <div class="k-eyebrow"><span></span> PRATAMA ACADEMY · JAPANESE</div>
+    <div class="hero-copy"><div><h1>Kosakata <em>Bahasa Jepang.</em></h1><p>Hafalkan kata sehari-hari JLPT N5 dan N4 dengan kartu, quiz, dan pengulangan berjarak.</p></div><div class="hero-kanji" aria-hidden="true">言</div></div>
+    <div class="hero-level"><div class="level-info"><span>LEVEL AKTIF</span><strong id="vLevelTitle">N5 · BEGINNER</strong><span class="hero-level-note" id="vTotalNote">0 kata tersedia</span></div><div class="level-switch" role="group" aria-label="Pilih tingkat JLPT"><button type="button" class="level-opt is-active" data-level="N5" aria-pressed="true"><b>N5</b><small>Dasar</small></button><button type="button" class="level-opt" data-level="N4" aria-pressed="false"><b>N4</b><small>Dasar lanjutan</small></button></div><a class="vocab-back vocab-link" href="belajar.html">← Pusat belajar</a></div>
+  </section>
+  <section class="learning-overview learning-overview-compact" aria-label="Ringkasan progres">
+    <div class="overview-head"><div><span class="k-label">PROGRES KOSAKATA</span><h2>Perkembanganmu</h2></div><div class="xp-pill"><span>✦</span><b id="xpValue">0</b> XP</div></div>
+    <div class="stats-grid stats-grid-compact">
+      <article class="k-stat"><span>TOTAL</span><strong id="statTotal">0</strong></article>
+      <article class="k-stat"><span>DIPELAJARI</span><strong id="statStudied">0</strong></article>
+      <article class="k-stat"><span>DIKUASAI</span><strong id="statMastered">0</strong></article>
+      <article class="k-stat"><span>REVIEW</span><strong id="statReview">0</strong></article>
+    </div>
+    <div class="streak-strip" id="streakStrip"><div class="streak-main"><span class="streak-flame" aria-hidden="true">🔥</span><div><strong id="streakCount">0</strong><small id="streakLabel">mulai streak hari ini</small></div></div><div class="streak-goal"><span id="goalText">0 / 10 kartu hari ini</span><div class="progress-track"><i id="goalBar"></i></div></div><div class="streak-dots" id="streakDots" aria-label="7 hari terakhir"></div></div>
+    <div class="level-line"><div><span>PROGRES</span><strong>Dikuasai</strong></div><div class="progress-track"><i id="mainProgress"></i></div><span id="mainProgressText">0%</span></div>
+  </section>
+  <section class="learning-actions learning-actions-compact" aria-label="Aksi belajar">
+    <button class="action-card" id="startFlash" type="button"><span class="action-icon">▤</span><span><b>Flashcard</b><small id="flashHintBtn">Hafalkan kata</small></span></button>
+    <button class="action-card" id="startQuiz" type="button"><span class="action-icon">✦</span><span><b>Quiz</b><small>Uji pemahaman</small></span></button>
+    <button class="action-card" id="startReview" type="button"><span class="action-icon">↻</span><span><b>Review</b><small>Ulangi materi</small></span></button>
+  </section>
+  <p class="session-message" id="reviewMessage" aria-live="polite"></p>
+
+  <section class="study-panel" id="flashPanel" hidden>
+    <div class="section-heading"><div><span class="k-label">FOCUS MODE</span><h2>Sesi Flashcard</h2></div><button class="text-button" id="flashClose" type="button">Tutup ×</button></div>
+    <div class="session-meta"><span id="flashCatLabel">SEMUA KATEGORI</span><b id="flashIndex">1 / 1</b></div><div class="progress-track"><i id="flashProgress"></i></div>
+    <button class="flashcard-face" id="flashCard" type="button"><span id="flashLabel">KOSAKATA</span><strong id="flashWord">日</strong><span id="flashHint">Ketuk kartu untuk melihat bacaan dan arti</span><div class="flash-readings" id="flashBack" hidden><p id="flashKana"></p><p id="flashMeaning"></p></div></button>
+    <div class="flash-controls"><button class="soft-button" id="flashPrev" type="button">← Sebelumnya</button><button class="soft-button" id="flashShuffle" type="button">Acak ↻</button><button class="soft-button" id="flashNext" type="button">Berikutnya →</button></div>
+    <div class="recall-controls"><button class="recall-again" id="flashAgain" type="button">Belum hafal</button><button class="recall-known" id="flashKnown" type="button">Sudah hafal ✓</button></div>
+    <p class="session-message" id="flashMessage" aria-live="polite"></p>
+  </section>
+
+  <section class="study-panel quiz-panel" id="quizPanel" hidden>
+    <div class="section-heading"><div><span class="k-label">KNOWLEDGE CHECK</span><h2>Quiz Kosakata</h2></div><button class="text-button" id="quizClose" type="button">Tutup ×</button></div>
+    <div class="quiz-settings"><label>Jumlah soal<select id="quizSize"><option value="5">5 soal</option><option value="10" selected>10 soal</option><option value="20">20 soal</option></select></label><span id="quizNumber">SOAL 1 / 10</span></div>
+    <div class="progress-track"><i id="quizProgress"></i></div>
+    <div class="quiz-question"><p id="quizPrompt">Apa arti kata ini?</p><strong id="quizWord">山</strong><small id="quizKanaHint" class="vocab-kana-hint"></small></div>
+    <div class="quiz-choices" id="quizChoices"></div>
+    <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+    <button class="primary-action" id="quizNext" type="button" disabled>Soal berikutnya →</button>
+  </section>
+
+  <section class="library-section" aria-label="Daftar kosakata">
+    <div class="section-heading"><div><span class="k-label">VOCAB LIBRARY</span><h2>Daftar kata</h2></div><span class="count-chip" id="listCount">0 kata</span></div>
+    <div class="vocab-cats" id="vocabCats" role="tablist" aria-label="Kategori"></div>
+    <div class="vocab-list" id="vocabList"></div>
+  </section>
+</main>
+
+<div class="detail-backdrop" id="detailModal" hidden>
+  <section class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detailCharacter">
+    <button class="detail-close" id="closeDetail" type="button" aria-label="Tutup">×</button>
+    <span class="k-label" id="detailLevelLabel">KANJI DETAIL · JLPT N5</span>
+    <strong class="detail-kanji" id="detailCharacter">日</strong>
+    <h2 id="detailMeaning">hari; matahari</h2>
+    <div class="reading-grid"><article><span>ONYOMI · 音読み</span><b id="detailOnyomi">ニチ</b></article><article><span>KUNYOMI · 訓読み</span><b id="detailKunyomi">ひ</b></article></div>
+    <div class="detail-strokes" id="detailStrokes">4 goresan</div>
+    <h3>Contoh kosakata</h3><div class="word-list" id="detailWords"></div>
+  </section>
+</div>
+<footer><span>© <span id="year"></span> PRATAMA SPACE — Rendi Pratama</span><a href="index.html">Kembali ke beranda ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#050711"><meta name="description" content="Ruang belajar dan ruang personal Rendi Pratama."><title>PRATAMA SPACE — Beranda</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles/core/style.css"><link rel="stylesheet" href="styles/layout/chrome.css"><link rel="stylesheet" href="styles/core/multipage.css"><script src="scripts/core/page-navigation.js"></script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="PRATAMA SPACE"><link rel="stylesheet" href="styles/layout/app-shell.css?v=111-topbar-fix"><link rel="stylesheet" href="styles/effects/liquid-glass.css?v=127-rounded-navigation"><link rel="stylesheet" href="styles/pages/community/ranking.css"><script src="scripts/core/app-shell.js?v=111-topbar-fix" defer></script><script src="scripts/core/i18n.js" defer></script><script src="scripts/core/sound-manager.js" defer></script><script src="scripts/services/auth-gate.js"></script></head><body><div class="site-intro" id="siteIntro" aria-label="Intro PRATAMA SPACE">
+ <div class="intro-grid"></div><div class="intro-orb intro-orb-a"></div><div class="intro-orb intro-orb-b"></div>
+ <div class="intro-beam"></div>
+ <div class="intro-content">
+  <div class="intro-mark"><span>P</span></div>
+  <p class="intro-overline">PERSONAL LEARNING SPACE</p>
+  <div class="intro-title"><span>WELCOME TO</span><strong>PRATAMA <span>SPACE</span></strong></div>
+  <p class="intro-name">RENDI PRATAMA <i>—</i> LEARNER • CREATOR</p>
+  <div class="intro-panels" aria-hidden="true"><div class="intro-panel panel-one"><b>01</b><span>CREATIVITY</span></div><div class="intro-panel panel-two"><b>02</b><span>TECHNOLOGY</span></div><div class="intro-panel panel-three"><b>03</b><span>CONTINUOUS LEARNING</span></div></div>
+  <div class="intro-progress"><span></span></div><p class="intro-loading">INITIALIZING EXPERIENCE <b>READY</b></p>
+ </div>
+ <button class="intro-skip" id="introSkip" type="button">LEWATI INTRO <span>↗</span></button>
+</div><div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="stars" aria-hidden="true"></div><header class="topbar">
+ <a class="wordmark" href="index.html">PRATAMA <span>SPACE</span><small>PERSONAL LEARNING SPACE</small></a>
+ 
+</header><main class="as-page" id="asDashboard">
+ <p class="as-kicker" id="asDate">Hari ini</p>
+ <h1 class="as-title"><span id="asGreeting">Halo</span>, <em id="asUserName">Pengunjung</em></h1>
+ <p class="as-lead">Ruang belajarmu hari ini. Lanjutkan kanji, selesaikan tugas, atau mulai sesi fokus.</p>
+
+ <h2 class="as-heading">Belajar</h2>
+ <section class="as-card" aria-labelledby="asProgressTitle">
+  <div class="as-progress">
+   <div class="as-ring" id="asRing" role="img" aria-label="Progres kartu belajar"><b id="asRingText">0%</b></div>
+   <div class="as-progress-copy"><strong id="asProgressTitle">Memuat...</strong><span id="asProgressText"></span><span class="as-streak" id="asStreak"></span></div>
+  </div>
+  <div class="as-btn-row"><a class="as-btn" href="belajar.html">Lanjut belajar</a><a class="as-btn is-quiet" href="flashcards.html#kuis">Mulai kuis</a></div>
+ </section>
+ <div class="as-grid" style="margin-top:12px">
+  <section class="as-card as-stat"><span class="as-label">Poin</span><strong id="asPoints">0</strong><small>Dikumpulkan dari kuis pilihan ganda</small></section>
+  <a class="as-card as-stat as-level-link" href="peringkat.html" aria-label="Buka dashboard peringkat seluruh member"><span class="as-label">Level <span class="as-level-open">LIHAT PERINGKAT ↗</span></span><strong id="asLevel">Pemula</strong><small id="asLevelHint"></small><div class="as-bar" aria-hidden="true"><i id="asLevelBar"></i></div></a>
+ </div>
+
+ <h2 class="as-heading">Hari ini</h2>
+ <section class="as-card" aria-labelledby="asTasksLabel">
+  <div class="as-card-top"><span class="as-label" id="asTasksLabel">Daftar tugas</span><span class="as-label" id="asTaskCount"></span></div>
+  <ul class="as-tasks" id="asTaskList"></ul>
+  <div class="as-btn-row"><a class="as-btn is-quiet" href="workspace.html">Buka Workspace</a></div>
+ </section>
+
+ <h2 class="as-heading">Berita</h2>
+ <section class="as-card as-news" id="asNews" aria-label="Berita terbaru">
+  <div class="as-news-tabs" role="tablist"><button type="button" role="tab" class="is-active" data-cat="terkini" aria-selected="true">Terkini</button><button type="button" role="tab" data-cat="dunia" aria-selected="false">Dunia</button><button type="button" role="tab" data-cat="teknologi" aria-selected="false">Teknologi</button><button type="button" role="tab" data-cat="jepang" aria-selected="false">Jepang</button></div>
+  <ul class="as-news-list" id="asNewsList"><li class="as-empty">Memuat berita…</li></ul>
+  <div class="as-news-foot"><small id="asNewsMeta"></small><button type="button" id="asNewsMore" hidden>Tampilkan lainnya</button></div>
+ </section>
+
+ <h2 class="as-heading">Jalan pintas</h2>
+ <div class="as-quick">
+  <a class="as-tile" href="flashcards.html#kuis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.6L20 11l-5.8 2.4L12 19l-2.2-5.6L4 11l5.8-2.4z"/></svg><div><strong>Kuis kanji</strong><small>10 soal pilihan ganda</small></div></a>
+  <a class="as-tile" href="workspace.html#timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><div><strong>Timer fokus</strong><small>Sesi 25 menit</small></div></a>
+  <a class="as-tile" href="workspace.html#catatan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg><div><strong>Catatan cepat</strong><small>Simpan ide sebelum lupa</small></div></a>
+  <a class="as-tile" href="guestbook.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8v.5Z"/></svg><div><strong>Komunitas</strong><small>Baca dan tulis pesan</small></div></a>
+ </div>
+ <h2 class="as-heading">Tentang pembuat</h2>
+ <section class="as-card as-creator" aria-label="Tentang pembuat PRATAMA SPACE">
+  <div class="as-profile-head">
+   <div class="as-avatar"><img src="assets/images/foto-rendi.png?v=2" alt="Foto Rendi Pratama" loading="lazy"></div>
+   <div class="as-creator-copy">
+    <span class="as-label">CREATOR &amp; DEVELOPER</span>
+    <h3>Rendi Pratama</h3><small class="creator-name-ja" lang="ja" hidden>レンディ・プラタマ</small>
+    <p>PRATAMA SPACE dirancang dan dikembangkan oleh Rendi Pratama sebagai ruang belajar personal untuk mempelajari hal baru, mengembangkan kemampuan, dan bertumbuh melalui teknologi.</p>
+    <a class="as-link" href="tentang.html">Kenali saya lebih dekat ↗</a>
+   </div>
+  </div>
+ </section>
+
+ </main><footer><span>© <span id="year"></span> PRATAMA SPACE — Rendi Pratama</span><a href="index.html">Kembali ke beranda ↑</a></footer><script> // Cinematic portfolio intro: once per tab, with skip and reduced-motion support.
+ (()=>{
+  const intro=document.getElementById('siteIntro'),skip=document.getElementById('introSkip');
+  if(!intro)return;
+  let seen=false;
+  const replay=new URLSearchParams(location.search).has('intro');
+  try{seen=!replay&&sessionStorage.getItem('pusatkita-intro-seen')==='1';}catch(e){}
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finish=()=>{
+   if(intro.classList.contains('intro-exit'))return;
+   intro.classList.add('intro-exit');
+   document.body.classList.remove('intro-playing');
+   try{sessionStorage.setItem('pusatkita-intro-seen','1');}catch(e){}
+   window.setTimeout(()=>intro.remove(),850);
+  };
+  if(seen||reduced){intro.remove();return;}
+  document.body.classList.add('intro-playing');
+
+  // Intro sound design: synthesized with Web Audio; starts after the first user gesture.
+  const introStartedAt=performance.now();
+  let audioStarted=false,audioContext=null;
+  const playIntroAudio=()=>{
+   if(audioStarted)return;
+   audioStarted=true;
+   document.removeEventListener('pointerdown',playIntroAudio);
+   document.removeEventListener('keydown',playIntroAudio);
+   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+   if(!AudioContextClass)return;
+   try{audioContext=new AudioContextClass();}catch(e){return;}
+   audioContext.resume().then(()=>{
+    if(audioContext.state!=='running')return;
+    const ctx=audioContext,now=performance.now(),elapsed=now-introStartedAt;
+    const introGain=ctx.createGain(),introCompressor=ctx.createDynamicsCompressor();
+    introGain.gain.value=1;introCompressor.threshold.value=-19;introCompressor.knee.value=16;introCompressor.ratio.value=5;introCompressor.attack.value=.004;introCompressor.release.value=.18;
+    introGain.connect(introCompressor);introCompressor.connect(ctx.destination);
+    const tone=(freq,duration,volume=.045,type='sine',delay=0,endFreq=null)=>{
+     const t=ctx.currentTime+delay/1000,o=ctx.createOscillator(),g=ctx.createGain();
+     o.type=type;o.frequency.setValueAtTime(freq,t);
+     if(endFreq)o.frequency.exponentialRampToValueAtTime(endFreq,t+duration);
+     g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.min(.13,volume*1.5),t+.025);
+     g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+     o.connect(g);g.connect(introGain);o.start(t);o.stop(t+duration+.03);
+    };
+    const sweep=(duration=.65,volume=.055,delay=0)=>{
+     const t=ctx.currentTime+delay/1000,n=Math.max(1,Math.floor(ctx.sampleRate*duration));
+     const buffer=ctx.createBuffer(1,n,ctx.sampleRate),data=buffer.getChannelData(0);
+     for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*(1-i/n);
+     const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+     source.buffer=buffer;filter.type='lowpass';filter.frequency.setValueAtTime(180,t);
+     filter.frequency.exponentialRampToValueAtTime(4200,t+duration*.72);
+     gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(Math.min(.14,volume*1.5),t+.12);
+     gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
+     source.connect(filter);filter.connect(gain);gain.connect(introGain);
+     source.start(t);source.stop(t+duration);
+    };
+    const cues=[
+     [0,()=>sweep(.85,.045)],
+     [450,()=>{tone(260,.42,.035,'sine',0,620);tone(780,.28,.018,'triangle',.08,1120);}],
+     [1200,()=>sweep(.58,.04)],
+     [1900,()=>tone(520,.12,.025,'sine')],
+     [2250,()=>tone(660,.12,.025,'sine')],
+     [2600,()=>tone(780,.15,.025,'sine')],
+     [3350,()=>{tone(660,.42,.035,'sine');tone(990,.58,.025,'sine',.12);tone(1320,.72,.018,'sine',.24);}]
+    ];
+    cues.forEach(([at,play])=>{const remaining=at-elapsed;if(remaining>=0)window.setTimeout(()=>{if(ctx.state==='running'&&!intro.classList.contains('intro-exit'))play();},remaining);});
+   }).catch(()=>{});
+  };
+  document.addEventListener('pointerdown',playIntroAudio,{once:true,passive:true});
+  document.addEventListener('keydown',playIntroAudio,{once:true});
+  skip.addEventListener('click',finish);
+  window.setTimeout(finish,3900);
+ })();
+</script><script src="scripts/core/chrome.js" defer></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="scripts/services/supabase-config.js" defer></script><script src="scripts/features/community/community.js" defer></script></body></html>

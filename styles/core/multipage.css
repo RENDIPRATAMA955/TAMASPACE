@@ -1,0 +1,195 @@
+
+/* Multi-page PRATAMA SPACE layout */
+.page-view{display:block!important;}
+.page-view.is-active{display:block!important;}
+.content-section{opacity:1;transform:none;min-height:calc(100vh - 150px);padding-top:125px;}
+.welcome{display:flex!important;}
+.menu a[aria-current="page"]{color:var(--cyan);text-shadow:0 0 14px #6ddcff66}
+@media(max-width:760px){.content-section{padding-top:110px;}}
+
+
+/* Beranda mobile: restore the original vertical composition */
+@media(max-width:650px){
+  .hero-stage{
+    min-height:100svh;
+    padding:112px 22px 76px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    align-items:center;
+    gap:0;
+    text-align:left;
+  }
+  .hero-kicker{
+    align-self:center;
+    margin:0 0 26px;
+    font-size:.48rem;
+    letter-spacing:.13em;
+  }
+  .hero-side-left{
+    order:1;
+    width:min(100%,390px);
+    max-width:390px;
+    align-self:center;
+    text-align:left;
+    margin:0 auto 26px;
+  }
+  .hero-side-left .side-index,
+  .hero-side-left h2,
+  .hero-side-left p,
+  .hero-side-left .hero-side-link{
+    display:block;
+  }
+  .hero-side-left h2{
+    font-size:clamp(1.8rem,7vw,2.5rem);
+    margin:0 0 15px;
+  }
+  .hero-side-left p{
+    max-width:340px;
+    font-size:.82rem;
+    margin:0;
+  }
+  .hero-side-left .hero-side-link{margin-top:18px}
+  .hero-portrait-stage{
+    order:2;
+    width:min(100%,470px);
+    height:min(58svh,590px);
+    min-height:390px;
+    max-height:590px;
+    margin:0 auto 38px;
+  }
+  .portrait-frame{
+    width:min(76%,360px);
+    height:100%;
+  }
+  .hero-side-right{
+    order:3;
+    width:min(100%,390px);
+    max-width:390px;
+    align-self:center;
+    text-align:left;
+    margin:0 auto 70px;
+  }
+  .hero-side-right .side-index{display:block}
+  .hero-name{font-size:clamp(2rem,8vw,2.6rem);line-height:.98}
+  .hero-role{font-size:.58rem!important;line-height:1.8;margin:10px 0 0}
+  .hero-stats{justify-content:flex-start;gap:28px;margin:18px 0;padding:12px 0}
+  .hero-stats strong{font-size:1.15rem}
+  .hero-stats span{font-size:.45rem}
+  .hero-side-right .primary-link{font-size:.6rem;padding:11px 16px}
+  .hero-bottomline{position:absolute;bottom:17px;left:18px;right:18px;width:auto}
+  .hero-coordinate{display:none}
+}
+@media(max-width:380px){
+  .hero-portrait-stage{min-height:340px;height:48svh}
+  .portrait-frame{width:78%}
+}
+
+
+/* Unified bottom navigation — glass cards with restrained futuristic motion */
+.topbar .menu-button,
+.topbar .menu{display:none!important}
+.bottom-navigation{
+ position:relative;isolation:isolate;overflow:hidden;
+ width:min(1120px,calc(100% - 44px));margin:clamp(64px,10vw,120px) auto 34px;
+ padding:clamp(22px,4vw,42px);border:1px solid #6bdcff30;border-radius:28px;
+ background:linear-gradient(145deg,#111d33e8,#080f20f2 72%);
+ box-shadow:0 22px 70px #0005,inset 0 1px #d9f6ff14;
+ opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.75,.25,1);
+}
+.bottom-navigation.is-visible{opacity:1;transform:translateY(0)}
+.bottom-navigation:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 8% 0%,#278aff1c,transparent 45%),radial-gradient(ellipse at 100% 100%,#29d8ee12,transparent 48%)}
+.bottom-nav-heading{margin-bottom:25px}
+.bottom-nav-kicker{display:block;color:#76e5ff;font-size:.58rem;font-weight:850;letter-spacing:.2em;margin-bottom:10px}
+.bottom-nav-heading h2{margin:0;color:#f0f6ff;font-size:clamp(1.5rem,3vw,2.25rem);font-weight:900;letter-spacing:-.055em}
+.bottom-nav-heading h2 span{color:#70e7ff}
+.bottom-nav-heading p{margin:8px 0 0;color:#91a6c3;font-size:.83rem;line-height:1.6}
+.bottom-nav-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bottom-nav-card{position:relative;display:flex;align-items:center;gap:13px;min-width:0;min-height:84px;padding:15px 14px;
+ color:#e9f5ff;text-decoration:none;border:1px solid #6e9fca35;border-radius:17px;
+ background:linear-gradient(145deg,#182941d9,#0b1729e8);box-shadow:inset 0 1px #ffffff0c;
+ overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s,background .3s;
+ opacity:0;transform:translateY(18px)}
+.bottom-navigation.is-visible .bottom-nav-card{animation:bottom-card-enter .65s cubic-bezier(.2,.75,.25,1) forwards;animation-delay:calc(var(--nav-index)*65ms)}
+@keyframes bottom-card-enter{to{opacity:1;transform:translateY(0)}}
+.bottom-nav-card:before{content:"";position:absolute;top:0;left:-110%;width:70%;height:1px;background:linear-gradient(90deg,transparent,#8df2ff,transparent);box-shadow:0 0 14px #65ddff;transition:left .65s ease}
+.bottom-nav-card:hover,.bottom-nav-card:focus-visible,.bottom-nav-card.is-current{
+ transform:translateY(-4px);border-color:#68dcff9c;
+ background:linear-gradient(145deg,#1b3553ed,#0d1d34f5);
+ box-shadow:0 10px 28px #087db52b,inset 0 1px #c7f5ff20,0 0 18px #39cfff16;
+ outline:none}
+.bottom-nav-card:hover:before,.bottom-nav-card:focus-visible:before,.bottom-nav-card.is-current:before{left:130%}
+.bottom-nav-icon{flex:0 0 39px;width:39px;height:39px;display:grid;place-items:center;border:1px solid #6eddfd45;border-radius:12px;color:#7deaff;background:#57caff0d;box-shadow:inset 0 0 14px #36bfff12}
+.bottom-nav-icon svg{width:20px;height:20px}
+.bottom-nav-card-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.bottom-nav-card-copy small{color:#718ba9;font-size:.48rem;font-weight:800;letter-spacing:.12em;white-space:nowrap}
+.bottom-nav-card-copy strong{font-size:.86rem;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bottom-nav-arrow{margin-left:auto;color:#70defa;font-size:1rem;opacity:.65;transition:transform .3s,opacity .3s}
+.bottom-nav-card:hover .bottom-nav-arrow,.bottom-nav-card.is-current .bottom-nav-arrow{transform:translate(3px,-3px);opacity:1}
+.bottom-nav-card.is-current .bottom-nav-icon{background:#50dfff18;box-shadow:0 0 20px #39cfff25,inset 0 0 12px #39cfff16}
+.bottom-nav-beam{height:1px;margin:24px 0 0;background:linear-gradient(90deg,transparent,#4dbfe8aa 18%,#a3f5ff 50%,#4dbfe8aa 82%,transparent);transform:scaleX(.2);transform-origin:center;opacity:0;transition:transform 1s ease .3s,opacity .7s ease .3s}
+.bottom-navigation.is-visible .bottom-nav-beam{transform:scaleX(1);opacity:.8}
+.bottom-navigation+footer{margin-top:0}
+@media(max-width:760px){
+ .bottom-navigation{width:calc(100% - 28px);margin:64px auto 24px;padding:22px 16px;border-radius:23px}
+ .bottom-nav-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .bottom-nav-card{min-height:76px;padding:12px 10px;gap:10px;border-radius:14px}
+ .bottom-nav-icon{width:35px;height:35px;flex-basis:35px;border-radius:10px}
+ .bottom-nav-icon svg{width:18px;height:18px}
+ .bottom-nav-card-copy small{font-size:.42rem}
+ .bottom-nav-card-copy strong{font-size:.78rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .bottom-navigation,.bottom-nav-card,.bottom-nav-beam{transition:none!important;animation:none!important;transform:none!important}
+ .bottom-navigation,.bottom-nav-card{opacity:1!important}
+}
+
+/* Navigation interaction hardening: keep menu cards above decorative layers and tappable */
+.bottom-navigation{
+ position:relative;
+ z-index:20;
+ pointer-events:auto;
+}
+.bottom-navigation .bottom-nav-grid,
+.bottom-navigation .bottom-nav-card{
+ position:relative;
+ pointer-events:auto;
+}
+.bottom-navigation .bottom-nav-card{
+ z-index:1;
+ cursor:pointer;
+ touch-action:manipulation;
+ -webkit-tap-highlight-color:rgba(112,222,250,.18);
+}
+.bottom-navigation .bottom-nav-card:before,
+.bottom-navigation .bottom-nav-icon,
+.bottom-navigation .bottom-nav-card-copy,
+.bottom-navigation .bottom-nav-arrow{
+ pointer-events:none;
+}
+
+/* Ensure every visible part of a navigation card receives taps and clicks. */
+#bottomNavigation,
+#bottomNavigation .bottom-nav-grid,
+#bottomNavigation a.bottom-nav-card,
+#bottomNavigation a.bottom-nav-card > *{
+  pointer-events:auto !important;
+}
+#bottomNavigation a.bottom-nav-card{
+  position:relative;
+  z-index:2;
+  cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:rgba(112,222,250,.2);
+}
+#bottomNavigation a.bottom-nav-card::before{
+  pointer-events:none;
+}
+
+/* Perbaikan halaman kosong: style.css menyembunyikan judul dan panel sampai section diberi
+   class "visible" lewat JavaScript, tetapi sejak situs dipecah per halaman tidak ada kode
+   yang menambahkan class itu. Di sini isinya langsung ditampilkan. */
+.content-section:not(.visible) .section-heading,
+.content-section:not(.visible) .glass-panel,
+.content-section:not(.visible) .skill-grid{opacity:1;transform:none}

@@ -1,0 +1,475 @@
+/* PRATAMA SPACE — tema Liquid Glass untuk seluruh halaman.
+   Memberi kartu, panel, dan header tampilan kaca yang sama dengan bar bawah:
+   tepi bergradasi, pantulan cahaya di atas, blur lembut, dan cahaya biru tipis.
+   Hanya berlaku di tema gelap; pilihan tema terang tetap dihormati. Dimuat paling akhir di setiap halaman. */
+
+:root:not([data-app-theme="light"]) {
+  --lg-edge: linear-gradient(150deg, rgba(190,226,255,.5), rgba(150,170,255,.16) 42%, rgba(255,255,255,.07) 70%, rgba(120,200,255,.22));
+  --lg-fill: linear-gradient(155deg, rgba(34,52,92,.62), rgba(10,17,36,.7) 58%, rgba(14,24,50,.62));
+  --lg-shadow: 0 18px 42px -18px rgba(0,0,0,.7), 0 0 30px -10px rgba(70,150,255,.22);
+  --lg-shine: inset 0 1px 0 rgba(255,255,255,.2), inset 0 -10px 22px -14px rgba(90,170,255,.18);
+}
+
+/* Kartu dan panel utama */
+:root:not([data-app-theme="light"]) :is(.as-card, .glass-panel, .community-panel, .learning-overview, .library-section,
+  .study-panel, .statistics-section, .corrections-section, .shopping-panel, .shopping-export-panel, .hub-next, .about-feature,
+  .jpy-converter, .smiles-method, .smiles-note, .smiles-referral, .community-gate, .streak-strip, .as-tile, .hub-step) {
+  position: relative; isolation: isolate;
+  border: 1px solid transparent !important;
+  background: var(--lg-fill) padding-box, var(--lg-edge) border-box !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: var(--lg-shine), var(--lg-shadow) !important;
+}
+/* Kilau tipis di sudut kiri atas, seperti bar bawah */
+:root:not([data-app-theme="light"]) :is(.as-card, .glass-panel, .community-panel, .learning-overview, .library-section,
+  .study-panel, .statistics-section, .corrections-section, .shopping-panel, .hub-next, .about-feature):not(.flashcard-face)::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(120% 60% at 8% 0%, rgba(255,255,255,.12), transparent 42%);
+}
+
+/* Kotak kecil di dalam kartu */
+:root:not([data-app-theme="light"]) :is(.k-stat, .settings-row, .settings-detail, .vocab-row, .grammar-item, .level-switch, .smiles-note) {
+  border: 1px solid rgba(190,220,255,.14) !important;
+  background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.025)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1);
+}
+
+/* Header atas: kaca yang sama dengan bar bawah */
+:root:not([data-app-theme="light"]) .topbar {
+  border: 1px solid rgba(218,231,255,.26) !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.04) 42%, rgba(5,12,28,.66)) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.8); backdrop-filter: blur(28px) saturate(1.8);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.26), 0 16px 40px rgba(0,0,0,.4), 0 0 30px rgba(70,160,255,.12) !important;
+}
+
+/* Tombol utama: kaca berwarna dengan pantulan */
+:root:not([data-app-theme="light"]) :is(.primary-action, .as-btn, .community-primary, .action-card.action-primary) {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 10px 26px -10px rgba(80,150,255,.6) !important;
+}
+:root:not([data-app-theme="light"]) :is(.action-card, .level-opt, .soft-button, .text-button):not(.action-primary) {
+  background: linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+}
+
+/* Gerakan halus saat disentuh (berhenti bila "kurangi gerakan") */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-app-theme="light"]) :is(.as-card, .glass-panel, .as-tile, .hub-step, .settings-row, .vocab-row, .grammar-item) {
+    transition: transform .3s cubic-bezier(.2,.85,.25,1.2), box-shadow .3s ease, border-color .3s ease;
+  }
+  :root:not([data-app-theme="light"]) :is(.as-tile, .hub-step, .settings-row, .grammar-item):active { transform: scale(.985); }
+  @media (hover: hover) {
+    :root:not([data-app-theme="light"]) :is(.as-tile, .hub-step, .settings-row):hover { transform: translateY(-2px); }
+  }
+}
+
+/* Browser tanpa backdrop-filter: isi sedikit lebih pekat agar tulisan tetap terbaca */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root:not([data-app-theme="light"]) :is(.as-card, .glass-panel, .community-panel, .learning-overview, .library-section, .study-panel) {
+    background: linear-gradient(155deg, #1a2a4c, #0b1226) padding-box, var(--lg-edge) border-box !important;
+  }
+}
+
+
+/* ===== Hybrid Optical Liquid Glass Motion ===== */
+:root {
+  --lg-light-x: 50%;
+  --lg-light-y: 24%;
+  --lg-shift-x: 0px;
+  --lg-shift-y: 0px;
+  --lg-tilt-x: 0;
+  --lg-tilt-y: 0;
+}
+.lg-motion-surface { isolation: isolate; }
+.lg-motion-sheen {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  z-index: 0;
+  border: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: .42;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at var(--lg-light-x) var(--lg-light-y), rgba(225,246,255,.34), transparent 52%),
+    linear-gradient(128deg, transparent 16%, rgba(110,205,255,.10) 39%, rgba(255,255,255,.23) 49%, rgba(155,195,255,.10) 59%, transparent 80%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 24px rgba(130,195,255,.09);
+  transform: translate3d(0,0,0);
+  transition: opacity .28s ease, box-shadow .28s ease;
+  will-change: transform;
+  backface-visibility: hidden;
+  mix-blend-mode: screen;
+}
+.lg-motion-surface.lg-motion-active > .lg-motion-sheen {
+  opacity: .88;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.34), inset 0 0 30px rgba(130,195,255,.16);
+}
+.lg-motion-surface.lg-motion-active { --lg-motion-strength: 1.2; }
+.lg-motion-control { display: none !important; }
+@media (hover: hover) and (pointer: fine) {
+  .lg-motion-surface > .lg-motion-sheen { opacity: .34; }
+  .lg-motion-surface:hover > .lg-motion-sheen { opacity: .76; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg-motion-sheen { transition: none; }
+}
+
+/* Subtle prism dispersion along the glass edge; hue stays restrained to protect legibility. */
+.lg-motion-sheen::before,
+.lg-motion-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  border-radius: inherit;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.lg-motion-sheen::before {
+  background: linear-gradient(118deg, transparent 18%, rgba(100,218,255,.02) 37%, rgba(125,220,255,.15) 47%, rgba(255,255,255,.16) 50%, rgba(211,145,255,.12) 54%, transparent 72%);
+  transform: translate3d(calc(var(--lg-tilt-x, 0) * 7px),calc(var(--lg-tilt-y, 0) * 5px),0) rotate(calc(var(--lg-tilt-x, 0) * 1.2deg));
+}
+.lg-motion-sheen::after {
+  inset: 0;
+  background: linear-gradient(145deg, rgba(170,229,255,.12), transparent 19%, transparent 77%, rgba(183,157,255,.1));
+  opacity: .55;
+}
+
+
+/* ===== Single-edge refinement =====
+   Motion sheen must never draw a second frame or expand beyond its host surface. */
+ .lg-motion-surface > .lg-motion-sheen { overflow: hidden; }
+.lg-motion-sheen {
+  inset: 0;
+  border: 0 !important;
+  outline: 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 0 22px rgba(130,195,255,.07);
+  transform: none !important;
+  contain: paint;
+}
+.lg-motion-surface.lg-motion-active > .lg-motion-sheen {
+  border: 0 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 0 26px rgba(130,195,255,.12);
+}
+/* Keep the navigation's single outer frame; the active bubble remains its own control. */
+.lg-motion-surface.as-tabbar { overflow: visible; }
+.lg-motion-surface.as-tabbar > .lg-motion-sheen { border-radius: inherit; }
+
+
+/* ===== Liquid Glass: remove stacked frames at their source ===== */
+.lg-motion-sheen {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background:
+    radial-gradient(ellipse at var(--lg-light-x) var(--lg-light-y), rgba(225,246,255,.22), transparent 54%),
+    linear-gradient(128deg, transparent 18%, rgba(110,205,255,.07) 40%, rgba(255,255,255,.12) 50%, rgba(155,195,255,.06) 60%, transparent 82%) !important;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.lg-motion-sheen::before,
+.lg-motion-sheen::after {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+.lg-motion-surface { --lg-motion-surface-layer: 1; }
+
+/* Layout wrappers do not draw a second glass card around their inner card. */
+:root:not([data-app-theme="light"]) .learning-overview,
+:root:not([data-app-theme="light"]) .community-panel:has(.community-panel) {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+:root:not([data-app-theme="light"]) .learning-overview {
+  padding: 0 !important;
+}
+
+
+/* ===== Prismatic Glass + Smooth Inertia optical finish ===== */
+:root:not([data-app-theme="light"]) {
+  --lg-edge: linear-gradient(145deg,
+    rgba(205,235,255,.48),
+    rgba(118,177,255,.20) 34%,
+    rgba(207,180,255,.13) 68%,
+    rgba(135,215,255,.24));
+  --lg-fill: linear-gradient(155deg,
+    rgba(37,57,96,.54),
+    rgba(10,18,38,.68) 58%,
+    rgba(17,29,57,.58));
+}
+.lg-motion-sheen {
+  opacity: .32;
+  background:
+    radial-gradient(ellipse at var(--lg-light-x, 50%) var(--lg-light-y, 24%),
+      rgba(224,245,255,.24), transparent 48%),
+    linear-gradient(128deg,
+      transparent 18%,
+      rgba(105,205,255,.045) 39%,
+      rgba(255,255,255,.13) 49%,
+      rgba(177,151,255,.075) 55%,
+      transparent 78%) !important;
+  transition: opacity .18s ease;
+}
+.lg-motion-surface.lg-motion-active > .lg-motion-sheen {
+  opacity: .76;
+}
+.lg-motion-sheen::before {
+  inset: -5%;
+  opacity: .62;
+  background: linear-gradient(118deg,
+    transparent 18%,
+    rgba(100,218,255,.025) 39%,
+    rgba(104,207,255,.15) 46%,
+    rgba(255,255,255,.19) 49%,
+    rgba(198,159,255,.14) 53%,
+    rgba(255,190,220,.055) 57%,
+    transparent 74%);
+  transform: translate3d(var(--lg-shift-x, 0px), var(--lg-shift-y, 0px), 0);
+  will-change: transform;
+}
+.lg-motion-sheen::after {
+  inset: 0;
+  opacity: .42;
+  background:
+    linear-gradient(145deg,
+      rgba(180,226,255,.11),
+      transparent 22%,
+      transparent 74%,
+      rgba(170,151,255,.085));
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg-motion-sheen::before { transform: none; }
+}
+
+
+/* ===== Prismatic Glass: stronger optical identity (preview alignment) =====
+   Keep one structural frame; create the prism with light, not extra borders. */
+:root:not([data-app-theme="light"]) {
+  --lg-edge: linear-gradient(138deg,
+    rgba(211,240,255,.66) 0%,
+    rgba(101,190,255,.34) 24%,
+    rgba(164,151,255,.26) 57%,
+    rgba(255,190,225,.22) 76%,
+    rgba(116,218,255,.42) 100%);
+  --lg-fill: linear-gradient(148deg,
+    rgba(45,68,112,.43) 0%,
+    rgba(12,22,47,.57) 48%,
+    rgba(18,31,63,.48) 100%);
+  --lg-shadow: 0 16px 38px -20px rgba(0,0,0,.78),
+    0 0 22px -12px rgba(69,164,255,.28);
+  --lg-shine: inset 0 1px 0 rgba(238,249,255,.25),
+    inset 0 -1px 0 rgba(115,175,255,.08);
+}
+:root:not([data-app-theme="light"]) :is(.as-card, .glass-panel, .community-panel, .learning-overview, .library-section,
+  .study-panel, .statistics-section, .corrections-section, .shopping-panel, .shopping-export-panel, .hub-next,
+  .about-feature, .jpy-converter, .smiles-method, .smiles-note, .smiles-referral, .community-gate,
+  .streak-strip, .as-tile, .hub-step) {
+  -webkit-backdrop-filter: blur(16px) saturate(1.72);
+  backdrop-filter: blur(16px) saturate(1.72);
+}
+.lg-motion-sheen {
+  opacity: .48;
+  background:
+    radial-gradient(ellipse 62% 54% at var(--lg-light-x, 50%) var(--lg-light-y, 24%),
+      rgba(115,207,255,.23), transparent 72%),
+    radial-gradient(ellipse 42% 38% at 88% 92%,
+      rgba(166,119,255,.13), transparent 76%),
+    linear-gradient(116deg,
+      transparent 12%,
+      rgba(88,197,255,.035) 34%,
+      rgba(130,207,255,.13) 43%,
+      rgba(244,250,255,.23) 48.5%,
+      rgba(190,155,255,.18) 53%,
+      rgba(255,180,220,.10) 57%,
+      transparent 72%) !important;
+  mix-blend-mode: screen;
+}
+.lg-motion-surface.lg-motion-active > .lg-motion-sheen {
+  opacity: .92;
+}
+.lg-motion-sheen::before {
+  inset: -12%;
+  opacity: .9;
+  background:
+    radial-gradient(ellipse 34% 28% at 16% 8%,
+      rgba(91,215,255,.27), transparent 75%),
+    radial-gradient(ellipse 32% 30% at 88% 92%,
+      rgba(187,125,255,.22), transparent 76%),
+    linear-gradient(118deg,
+      transparent 22%,
+      rgba(93,207,255,.04) 39%,
+      rgba(105,218,255,.22) 46%,
+      rgba(255,255,255,.24) 49%,
+      rgba(195,153,255,.22) 53%,
+      rgba(255,177,220,.10) 57%,
+      transparent 69%);
+  transform: translate3d(var(--lg-shift-x, 0px), var(--lg-shift-y, 0px), 0);
+  will-change: transform;
+}
+.lg-motion-sheen::after {
+  inset: 0;
+  opacity: .72;
+  background:
+    radial-gradient(ellipse at var(--lg-light-x, 50%) var(--lg-light-y, 24%),
+      rgba(229,247,255,.17), transparent 48%),
+    linear-gradient(145deg,
+      rgba(183,229,255,.16) 0%,
+      transparent 19%,
+      transparent 72%,
+      rgba(145,151,255,.14) 88%,
+      rgba(112,216,255,.12) 100%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .lg-motion-surface:hover > .lg-motion-sheen { opacity: .9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg-motion-sheen,
+  .lg-motion-sheen::before,
+  .lg-motion-sheen::after { transition: none !important; }
+}
+
+
+/* ===== Global glass-edge alignment pass =====
+   Optical layers are clipped to the exact host radius. The frame remains a
+   single border-box; no oversized pseudo-element may escape its corners. */
+:root:not([data-app-theme="light"]) :is(
+  .as-card, .glass-panel, .community-panel, .learning-overview, .library-section,
+  .study-panel, .statistics-section, .corrections-section, .shopping-panel,
+  .shopping-export-panel, .hub-next, .about-feature, .jpy-converter,
+  .smiles-method, .smiles-note, .smiles-referral, .community-gate,
+  .streak-strip, .as-tile, .hub-step, .focus-card, .focus-visual
+) {
+  box-sizing: border-box;
+  background-clip: padding-box, border-box;
+}
+:root:not([data-app-theme="light"]) :is(
+  .as-card, .glass-panel, .community-panel, .learning-overview, .library-section,
+  .study-panel, .statistics-section, .corrections-section, .shopping-panel,
+  .shopping-export-panel, .hub-next, .about-feature, .jpy-converter,
+  .smiles-method, .smiles-note, .smiles-referral, .community-gate,
+  .streak-strip, .as-tile, .hub-step, .focus-card, .focus-visual
+) {
+  overflow: clip;
+}
+:root:not([data-app-theme="light"]) :is(
+  .as-card, .glass-panel, .community-panel, .learning-overview, .library-section,
+  .study-panel, .statistics-section, .corrections-section, .shopping-panel,
+  .shopping-export-panel, .hub-next, .about-feature, .jpy-converter,
+  .smiles-method, .smiles-note, .smiles-referral, .community-gate,
+  .streak-strip, .as-tile, .hub-step, .focus-card, .focus-visual
+)::before,
+:root:not([data-app-theme="light"]) :is(
+  .as-card, .glass-panel, .community-panel, .learning-overview, .library-section,
+  .study-panel, .statistics-section, .corrections-section, .shopping-panel,
+  .shopping-export-panel, .hub-next, .about-feature, .jpy-converter,
+  .smiles-method, .smiles-note, .smiles-referral, .community-gate,
+  .streak-strip, .as-tile, .hub-step, .focus-card, .focus-visual
+)::after {
+  border-radius: inherit;
+}
+.lg-motion-surface {
+  overflow: clip;
+  border-radius: inherit;
+  clip-path: inset(0 round inherit);
+}
+.lg-motion-surface > .lg-motion-sheen {
+  inset: 0 !important;
+  width: auto;
+  height: auto;
+  border-radius: inherit !important;
+  overflow: clip;
+  clip-path: inset(0 round inherit);
+}
+.lg-motion-sheen::before,
+.lg-motion-sheen::after {
+  inset: 0 !important;
+  border-radius: inherit !important;
+  clip-path: inset(0 round inherit);
+}
+/* The navigation intentionally floats beyond its shell; preserve that layout. */
+.lg-motion-surface.as-tabbar {
+  overflow: visible;
+  clip-path: none;
+}
+.lg-motion-surface.as-tabbar > .lg-motion-sheen {
+  overflow: hidden;
+  clip-path: inset(0 round inherit);
+}
+
+
+/* ===== Unified corner-radius system =====
+   Shared geometry for every outer card and its nested surfaces. */
+:root {
+  --lg-radius-card: 20px;
+  --lg-radius-inner: 14px;
+  --lg-radius-control: 11px;
+}
+:root:not([data-app-theme="light"]) :is(
+  .as-card, .glass-panel, .community-panel, .learning-overview, .library-section,
+  .study-panel, .statistics-section, .corrections-section, .shopping-panel,
+  .shopping-export-panel, .hub-next, .about-feature, .jpy-converter,
+  .smiles-method, .smiles-referral, .community-gate, .streak-strip,
+  .as-tile, .hub-step, .workspace-card, .focus-card
+) {
+  border-radius: var(--lg-radius-card) !important;
+}
+:root:not([data-app-theme="light"]) :is(
+  .k-stat, .settings-row, .settings-detail, .vocab-row, .grammar-item,
+  .level-switch, .smiles-note, .focus-visual, .workspace-notes,
+  .guestbook-feed-wrap, .guestbook-entry
+) {
+  border-radius: var(--lg-radius-inner) !important;
+}
+:root:not([data-app-theme="light"]) :is(
+  .task-item, .task-form input, .task-form button,
+  .guestbook-form input:not([type="checkbox"]),
+  .guestbook-form textarea
+) {
+  border-radius: var(--lg-radius-control) !important;
+}
+/* Keep circular and capsule controls intentionally circular/pill-shaped. */
+:root:not([data-app-theme="light"]) :is(
+  .focus-orb, .focus-bubble, .focus-tick-bubble, .focus-minute-bubble,
+  .workspace-primary, .workspace-secondary, .focus-preset,
+  .guestbook-submit, .status-pulse, .label-dot, .eyebrow span
+) {
+  border-radius: 999px;
+}
+
+
+/* ===== Restore rounded outer geometry for both navigation bars =====
+   Keep the top and bottom navigation frames visibly rounded and aligned. */
+header.topbar,
+.topbar,
+.as-tabbar {
+  border-radius: 22px !important;
+}
+.as-tabbar > .lg-motion-sheen {
+  border-radius: inherit !important;
+}
+
+
+/* ===== Navigation corner lock — cache-busted final geometry =====
+   Both navigation shells share one radius and clip their own glass surfaces. */
+:root body > header.topbar,
+:root body header.topbar,
+:root body nav.as-tabbar {
+  border-radius: 22px !important;
+  background-clip: padding-box !important;
+}
+:root body nav.as-tabbar {
+  overflow: hidden !important;
+}
+:root body nav.as-tabbar::before,
+:root body header.topbar::before,
+:root body nav.as-tabbar::after,
+:root body header.topbar::after {
+  border-radius: inherit !important;
+}
+:root body nav.as-tabbar > .lg-motion-sheen,
+:root body nav.as-tabbar > .as-glass-bubble {
+  border-radius: inherit;
+}

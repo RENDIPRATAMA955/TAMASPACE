@@ -1,0 +1,51 @@
+/* Chart fullscreen: chart mengisi seluruh sisa layar, bar alat dipadatkan.
+   Dimuat paling akhir karena replay-terminal.css memakai height !important pada .replay-chart. */
+
+/* Panel fullscreen = kolom penuh layar; hanya chart yang boleh melar. */
+.chart-panel.is-chart-fullscreen{
+  display:flex!important;flex-direction:column;gap:4px;
+  overflow:hidden!important;
+  padding:calc(6px + env(safe-area-inset-top)) calc(6px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left))!important;
+}
+.chart-panel.is-chart-fullscreen>*{flex:0 0 auto;min-width:0}
+.chart-panel.is-chart-fullscreen .replay-chart{
+  flex:1 1 0!important;height:auto!important;min-height:140px!important;overflow:hidden;
+}
+
+/* Bar atas dipadatkan: satu baris yang bisa digeser ke samping. */
+.chart-panel.is-chart-fullscreen .chart-topline{margin:0 2px!important;padding:0 0 4px!important}
+.chart-panel.is-chart-fullscreen .chart-toolbar{
+  flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;margin:0!important;padding:0!important;gap:4px!important;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.chart-panel.is-chart-fullscreen .chart-toolbar::-webkit-scrollbar{display:none}
+.chart-panel.is-chart-fullscreen .chart-toolbar>*{flex:none}
+.chart-panel.is-chart-fullscreen .chart-tool{min-height:30px!important;white-space:nowrap}
+.chart-panel.is-chart-fullscreen .draw-tool-status{white-space:nowrap!important;margin-left:6px!important}
+.chart-panel.is-chart-fullscreen .chart-toolbar-spacer{display:none}
+
+/* Kontrol replay satu baris, progres lebih rapat. */
+.chart-panel.is-chart-fullscreen .replay-controls{
+  flex-wrap:nowrap!important;overflow-x:auto;margin-top:2px!important;padding-top:4px!important;gap:5px!important;scrollbar-width:none;
+}
+.chart-panel.is-chart-fullscreen .replay-controls::-webkit-scrollbar{display:none}
+.chart-panel.is-chart-fullscreen .replay-controls>*{flex:none}
+.chart-panel.is-chart-fullscreen .speed-control{margin-left:0!important}
+.chart-panel.is-chart-fullscreen .replay-progress{margin-top:2px!important;gap:3px!important}
+
+/* Panel osilator (RSI/MACD) tidak boleh menelan chart. */
+.chart-panel.is-chart-fullscreen .oscillator-stack:empty{display:none}
+.chart-panel.is-chart-fullscreen .oscillator-stack{max-height:26%;overflow-y:auto}
+
+/* Layar pendek (HP landscape): dua bar alat per baris agar chart mendapat tinggi maksimal. */
+@media (orientation:landscape) and (max-height:560px){
+  .chart-panel.is-chart-fullscreen{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:auto auto auto minmax(0,1fr) auto;column-gap:6px;row-gap:3px;
+  }
+  .chart-panel.is-chart-fullscreen .chart-topline{grid-row:1;grid-column:1/-1}
+  .chart-panel.is-chart-fullscreen .replay-chart{grid-row:4;grid-column:1/-1;min-height:0!important}
+  .chart-panel.is-chart-fullscreen .replay-controls{grid-row:5;grid-column:1}
+  .chart-panel.is-chart-fullscreen .replay-progress{grid-row:5;grid-column:2;align-self:center}
+  .chart-panel.is-chart-fullscreen .oscillator-stack{display:none}
+}

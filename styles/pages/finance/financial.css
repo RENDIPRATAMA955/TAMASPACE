@@ -1,0 +1,59 @@
+.financial-page{padding-bottom:calc(110px + env(safe-area-inset-bottom))}.financial-replay-card{position:relative;overflow:hidden}.financial-replay-content{transition:filter .25s ease,opacity .25s ease}.financial-replay-content.is-locked{filter:blur(8px) saturate(.65);opacity:.62;pointer-events:none;user-select:none;-webkit-user-select:none}.financial-replay-lock{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(5,8,20,.28);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);color:#f0f4ff}.financial-replay-lock[hidden]{display:none}.financial-lock-icon{width:46px;height:46px;display:grid;place-items:center;border:1px solid rgba(150,180,255,.35);border-radius:15px;font-size:27px;margin-bottom:12px;background:rgba(120,160,255,.12)}.financial-replay-lock strong{font-size:1.08rem}.financial-replay-lock p{max-width:330px;margin:8px 0 16px;color:#c1cbe0;font-size:.88rem;line-height:1.5}.financial-replay-lock button{border:0;border-radius:12px;padding:12px 20px;background:#eaf1ff;color:#15213a;font:inherit;font-weight:800;cursor:pointer}.financial-replay-lock small{margin-top:9px;color:#ffb8b8;max-width:300px}.financial-replay-lock small:empty{display:none}:root[data-app-theme="light"] .financial-replay-lock{background:rgba(238,243,251,.38);color:#17243a}:root[data-app-theme="light"] .financial-replay-lock p{color:#43536c}@media(prefers-reduced-motion:reduce){.financial-replay-content{transition:none}}
+
+
+/* Financial page: keep the replay card spacious and stacked on desktop too */
+@media(min-width:701px){
+ .financial-page{width:min(960px,calc(100% - 48px))}
+ .financial-replay-content{width:100%;min-width:0;grid-template-columns:minmax(0,1fr);gap:22px}
+ .financial-replay-content>.terminal-preview,.financial-replay-content>.crypto-home-copy{width:100%;min-width:0;max-width:none;box-sizing:border-box}
+ .financial-replay-card .terminal-preview{min-height:clamp(280px,38vw,420px)}
+ .financial-replay-content .crypto-home-copy h3,.financial-replay-content .crypto-home-copy p{max-width:760px}
+}
+
+/* Financial landing — professional trading terminal preview */
+.financial-replay-card{border:1px solid rgba(115,157,207,.22);background:linear-gradient(125deg,rgba(12,22,39,.98),rgba(7,13,25,.98));box-shadow:0 22px 60px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.045)}
+.financial-replay-content{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;align-items:stretch;padding:0}
+.financial-replay-card .terminal-preview{min-height:180px;height:100%;padding:16px 16px 12px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:12px;border:1px solid rgba(119,157,199,.2);border-radius:15px;background:linear-gradient(145deg,#0b1728,#09111e 72%);box-shadow:inset 0 1px rgba(255,255,255,.035),0 14px 34px rgba(0,0,0,.2)}
+.terminal-top,.terminal-instrument,.terminal-chart-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.terminal-top{font-size:9px;letter-spacing:.13em;color:#8296ad;font-weight:800}
+.terminal-dot{width:7px;height:7px;border-radius:50%;background:#68d8b0;box-shadow:0 0 10px #68d8b0;flex:none}
+.terminal-label{margin-right:auto}
+.terminal-live{display:flex;align-items:center;gap:6px;color:#8bd8bd;font-size:8px;letter-spacing:.1em}
+.terminal-live i{width:5px;height:5px;border-radius:50%;background:#68d8b0;animation:terminalPulse 1.8s ease-in-out infinite}
+.terminal-instrument{justify-content:flex-start;border-top:1px solid rgba(141,170,205,.12);border-bottom:1px solid rgba(141,170,205,.12);padding:10px 0}
+.terminal-instrument>div{display:grid;gap:4px}
+.terminal-instrument small{color:#70839d;font-size:8px;letter-spacing:.12em;font-weight:750}
+.terminal-instrument strong{color:#e4edf8;font-size:14px;letter-spacing:.02em}
+.terminal-instrument .terminal-price{margin-left:auto;text-align:right}
+.terminal-price strong{font-size:17px;font-variant-numeric:tabular-nums}
+.terminal-price em{font-size:9px;font-style:normal;color:#69d8ad;font-weight:800}
+.terminal-chart{position:relative;flex:1;min-height:155px;overflow:hidden}
+.terminal-chart-grid{position:absolute;inset:0 0 0 38px;background-image:linear-gradient(rgba(131,157,190,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(131,157,190,.055) 1px,transparent 1px);background-size:100% 25%,12.5% 100%}
+.terminal-price-axis{position:absolute;inset:0 auto 0 0;display:flex;flex-direction:column;justify-content:space-between;color:#60748e;font-size:8px;font-variant-numeric:tabular-nums}
+.terminal-candles{position:absolute;inset:5px 8px 8px 44px}
+.terminal-candles .candle{position:absolute;left:var(--x);bottom:var(--h);width:5px;height:var(--w);border-radius:1px;transform:translateX(-50%);animation:candleDrift var(--d) ease-in-out infinite alternate;opacity:.95}
+.terminal-candles .candle:before{content:"";position:absolute;left:2px;top:-9px;bottom:-9px;width:1px;background:currentColor;opacity:.9}
+.terminal-candles .candle.up{background:#54c99a;color:#54c99a;box-shadow:0 0 8px rgba(84,201,154,.16)}
+.terminal-candles .candle.down{background:#d47783;color:#d47783}
+.terminal-trend{position:absolute;left:43px;right:8px;top:47%;height:1px;background:linear-gradient(90deg,transparent,#63c9a6 15%,#63c9a6 85%,transparent);opacity:.55;transform:rotate(-7deg);transform-origin:center;filter:drop-shadow(0 0 4px #63c9a6)}
+.terminal-last-price{position:absolute;right:0;top:40%;padding:3px 5px;border-radius:3px;background:#1b795f;color:#eafff5;font-size:8px;font-weight:800;font-variant-numeric:tabular-nums}
+.terminal-chart-footer{justify-content:flex-start;gap:14px;color:#6e829c;font-size:8px;font-weight:800}
+.terminal-chart-footer .is-selected{padding:4px 7px;border-radius:4px;background:#203b50;color:#9fe4d0}
+.terminal-chart-footer small{margin-left:auto;color:#5f728b;font-size:7px;letter-spacing:.09em}
+.terminal-scanline{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 48%,rgba(133,183,220,.025) 50%,transparent 52%);background-size:100% 9px;opacity:.6}
+.financial-replay-content .crypto-home-copy{padding:8px 0}
+.financial-replay-content .crypto-eyebrow{font-size:.64rem;letter-spacing:.17em;color:#83b7d9}
+.financial-replay-content .crypto-home-copy h3{max-width:520px;font-size:clamp(1.45rem,2.3vw,2.15rem);line-height:1.16;letter-spacing:-.045em;color:#f0f5fc;margin:11px 0}
+.financial-replay-content .crypto-home-copy p{max-width:520px;color:#9aabc0;font-size:.84rem;line-height:1.7}
+.financial-replay-content .crypto-home-tags{gap:8px;margin:18px 0}
+.financial-replay-content .crypto-home-tags span{padding:6px 10px;border-color:rgba(130,168,205,.22);background:rgba(103,140,177,.07);color:#c0d2e4;font-size:.65rem}
+.financial-replay-content .crypto-home-button{min-height:44px;padding:12px 18px;border:1px solid rgba(133,190,222,.48);border-radius:8px;background:linear-gradient(110deg,#244a68,#246b70);box-shadow:0 8px 24px rgba(15,92,104,.22);font-size:.76rem;letter-spacing:.01em}
+.financial-replay-content .crypto-home-button:hover{transform:translateY(-2px);filter:brightness(1.14);box-shadow:0 12px 28px rgba(15,92,104,.3)}
+@keyframes terminalPulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(104,216,176,.4)}50%{opacity:.55;box-shadow:0 0 0 5px rgba(104,216,176,0)}}
+@keyframes candleDrift{from{translate:0 2px;opacity:.72}to{translate:0 -3px;opacity:1}}
+:root[data-app-theme="light"] .financial-replay-card{background:linear-gradient(125deg,#f5f8fc,#eaf0f7);border-color:#d4dfeb}
+:root[data-app-theme="light"] .financial-replay-content .crypto-home-copy h3{color:#17283d}
+:root[data-app-theme="light"] .financial-replay-content .crypto-home-copy p{color:#52647c}
+:root[data-app-theme="light"] .financial-replay-content .crypto-home-tags span{color:#36516e;background:#fff;border-color:#d4dfeb}
+@media(max-width:700px){.financial-replay-content{grid-template-columns:1fr;gap:15px;padding:0}.financial-replay-card .terminal-preview{min-height:130px}.financial-replay-content .crypto-home-copy{padding:0 2px}.financial-replay-content .crypto-home-copy h3{font-size:1.35rem}.terminal-instrument strong{font-size:12px}.terminal-price strong{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.terminal-live i,.terminal-candles .candle{animation:none!important}.financial-replay-content .crypto-home-button{transition:none}}

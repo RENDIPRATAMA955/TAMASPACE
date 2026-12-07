@@ -1,0 +1,53 @@
+/* PRATAMA SPACE — animasi Flashcard & Quiz.
+   Dimuat hanya di flashcards.html. Semua gerakan berhenti kalau perangkat memakai "kurangi gerakan". */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Panel sesi muncul halus saat dibuka */
+  .study-panel:not([hidden]) { animation: qm-panel-in .38s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes qm-panel-in { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+
+  /* Bilah progres lebih lembut */
+  .progress-track i { transition: width .55s cubic-bezier(.2,.8,.2,1); }
+
+  /* Tombol terasa "ditekan" */
+  .action-card, .recall-controls button, .flash-controls button, .primary-action, .level-opt {
+    transition: transform .16s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .action-card:active, .recall-controls button:active, .flash-controls button:active,
+  .primary-action:not(:disabled):active, .level-opt:active { transform: scale(.96); }
+  @media (hover: hover) {
+    .action-card:hover { transform: translateY(-2px); }
+    .quiz-choice:not(:disabled):hover { transform: translateY(-2px); border-color: #7dbbff66; background: #7dbbff0d; }
+  }
+
+  /* Flashcard: kartu ditekan sedikit saat diketuk */
+  .flashcard-face { will-change: transform; }
+  .flashcard-face:active { transform: scale(.985); }
+
+  /* Quiz: pilihan benar membesar sebentar, salah bergetar */
+  .quiz-choice { transition: transform .16s ease, border-color .2s ease, background .2s ease; }
+  .quiz-choice.is-correct { animation: qm-pop .5s cubic-bezier(.2,.9,.3,1.4) both; box-shadow: 0 0 0 0 #69dcb455, 0 0 22px #69dcb42e; }
+  .quiz-choice.is-wrong { animation: qm-shake .42s ease both; }
+  .quiz-choices:has(.is-wrong) .quiz-choice.is-correct { animation-delay: .32s; }
+  @keyframes qm-pop {
+    0% { transform: scale(1); } 40% { transform: scale(1.045); box-shadow: 0 0 0 8px #69dcb42b, 0 0 26px #69dcb43d; } 100% { transform: scale(1); }
+  }
+  @keyframes qm-shake {
+    0%, 100% { transform: translateX(0); } 18% { transform: translateX(-7px); } 36% { transform: translateX(6px); }
+    54% { transform: translateX(-4px); } 72% { transform: translateX(3px); }
+  }
+  .quiz-choice.is-correct b { background: #69dcb4; color: #052217; transition: background .25s, color .25s; }
+  .quiz-choice.is-wrong b { background: #ed8d9c; color: #2a0a10; transition: background .25s, color .25s; }
+
+  /* Streak: api berdenyut kalau streak aktif */
+  .streak-strip.qm-on .streak-flame { display: inline-block; transform-origin: 50% 85%; animation: qm-flame 1.9s ease-in-out infinite; }
+  @keyframes qm-flame {
+    0%, 100% { transform: scale(1) rotate(-2deg); filter: drop-shadow(0 0 3px #ff9a3c66); }
+    35% { transform: scale(1.1) rotate(2deg); filter: drop-shadow(0 0 8px #ff7a3caa); }
+    65% { transform: scale(.97) rotate(-1deg); filter: drop-shadow(0 0 4px #ff9a3c80); }
+  }
+
+  /* Partikel percikan */
+  .qm-spark { position: fixed; z-index: 9999; left: 0; top: 0; width: 7px; height: 7px; border-radius: 2px; pointer-events: none; will-change: transform, opacity; }
+}

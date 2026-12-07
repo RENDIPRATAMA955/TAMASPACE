@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#050711"><meta name="description" content="Pusat fitur keuangan PRATAMA SPACE: kurs Yen Jepang, panduan transfer Smiles, dan Market Bar Replay."><title>PRATAMA SPACE — Financial</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles/core/style.css"><link rel="stylesheet" href="styles/layout/chrome.css"><link rel="stylesheet" href="styles/core/multipage.css"><link rel="stylesheet" href="styles/layout/app-shell.css?v=106-draggable-bubble"><link rel="stylesheet" href="styles/effects/liquid-glass.css?v=127-rounded-navigation"><link rel="stylesheet" href="styles/pages/finance/crypto-replay.css"><link rel="stylesheet" href="styles/pages/finance/jpy-market.css"><link rel="stylesheet" href="styles/pages/finance/smiles-guide.css"><link rel="stylesheet" href="styles/pages/finance/financial.css"><script src="scripts/core/page-navigation.js"></script><script src="scripts/core/app-shell.js?v=106-draggable-bubble" defer></script><script src="scripts/features/finance/jpy-market.js" defer></script><script src="scripts/core/i18n.js" defer></script><script src="scripts/core/sound-manager.js" defer></script><script src="scripts/services/auth-gate.js"></script><script src="scripts/features/finance/financial-access.js" defer></script></head><body><div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="stars" aria-hidden="true"></div><header class="topbar"><a class="wordmark" href="index.html">PRATAMA <span>SPACE</span><small>PERSONAL LEARNING SPACE</small></a></header><main class="as-page financial-page">
+ <p class="as-kicker">FINANCIAL CENTER</p><h1 class="as-title">Financial</h1><p class="as-lead">Pusat informasi kurs, panduan transfer, dan latihan analisis market dalam satu tempat.</p>
+<h2 class="as-heading">Kurs Yen Jepang</h2>
+ <section class="as-card jpy-market-card" id="jpyMarketCard" aria-labelledby="jpyMarketTitle">
+  <div class="jpy-market-top">
+   <div class="jpy-market-pair"><span class="jpy-market-flags" aria-hidden="true">🇯🇵 → 🇮🇩</span><span id="jpyMarketTitle">JPY / IDR</span></div>
+   <span class="jpy-market-live" id="jpyMarketStatus"><i></i> MEMUAT</span>
+  </div>
+  <div class="jpy-market-summary">
+   <p class="jpy-rate-label">Kurs Smiles · 1 JPY</p>
+   <p class="jpy-rate-value" id="jpyIdrRate" aria-live="polite">—</p>
+   <p class="jpy-rate-unit">Rupiah Indonesia (IDR)</p>
+   <p class="jpy-market-meta" id="jpyMarketUpdated">Mengambil data kurs terbaru…</p>
+  </div>
+  <div class="jpy-converter" aria-label="Kalkulator konversi yen dan rupiah">
+   <p class="jpy-converter-title">Kalkulator Kurs</p>
+   <label for="jpyConvertDirection">Arah konversi
+    <select id="jpyConvertDirection">
+     <option value="JPY_IDR">JPY → IDR (Yen ke Rupiah)</option>
+     <option value="IDR_JPY">IDR → JPY (Rupiah ke Yen)</option>
+    </select>
+   </label>
+   <label for="jpyConvertAmount">Jumlah
+    <input id="jpyConvertAmount" type="number" min="0" step="any" inputmode="decimal" value="10000" placeholder="Masukkan jumlah">
+   </label>
+   <div class="jpy-converter-result"><span>Hasil konversi</span><output id="jpyConvertResult" aria-live="polite">Menunggu data kurs…</output></div>
+  </div>
+  <div class="jpy-market-foot">
+   <p class="jpy-market-meta">Kurs publik resmi Smiles Japan. Kurs transaksi final dapat berubah saat konfirmasi pengiriman di aplikasi. <a href="https://www.smileswallet.com/japan/exchange-rates/jpy-to-idr/" target="_blank" rel="noopener noreferrer">Lihat kurs Smiles ↗</a></p>
+   <button class="jpy-refresh" id="jpyRefreshRate" type="button">Perbarui kurs ↻</button>
+  </div>
+ </section>
+
+ <h2 class="as-heading">Panduan Transfer Smiles</h2>
+ <section class="as-card smiles-guide" id="smilesTransferGuide" aria-labelledby="smilesGuideTitle">
+  <div class="smiles-hero">
+   <div>
+    <span class="smiles-eyebrow">🇯🇵 JAPAN → 🇮🇩 INDONESIA · PANDUAN</span>
+    <h3 id="smilesGuideTitle">Kirim uang ke Indonesia melalui Smiles</h3>
+    <p class="smiles-intro">Ikuti panduan singkat untuk mengirim uang langsung ke rekening bank atau menyiapkan pengambilan uang tunai di Indonesia. Periksa kembali nama penerima, nominal, biaya, kurs, dan estimasi sebelum menyelesaikan transaksi.</p>
+   </div>
+   <img class="smiles-logo" src="assets/images/smiles-logo.jpeg" alt="Logo Smiles">
+  </div>
+  <div class="smiles-methods">
+   <div class="smiles-method"><b>Transfer ke rekening bank</b><p>Uang dikirim langsung ke rekening bank penerima. Pastikan nama pemilik dan nomor rekening sesuai data bank.</p></div>
+   <div class="smiles-method"><b>Pengambilan uang tunai</b><p>Penerima mengambil uang di lokasi yang tersedia pada aplikasi. Untuk Indonesia, panduan Smiles menyebut opsi pengambilan melalui cabang BRI yang tersedia.</p></div>
+  </div>
+  <details>
+   <summary><span class="smiles-step-no">01</span> Daftar dan verifikasi akun Smiles</summary>
+   <ol><li>Untuk mendaftar melalui tautan undangan, gunakan tombol <b>Daftar Smiles</b> di bagian paling bawah panduan ini. Kamu juga dapat mengunduh aplikasi Smiles dari toko aplikasi resmi.</li><li>Daftar menggunakan nomor telepon dan alamat email yang aktif.</li><li>Ikuti proses verifikasi identitas (e-KYC) sesuai instruksi di aplikasi. Gunakan data dan dokumen milik sendiri.</li><li>Tunggu sampai akun dapat digunakan untuk transaksi.</li></ol>
+  </details>
+  <details>
+   <summary><span class="smiles-step-no">02</span> Isi saldo Smiles Wallet di Jepang</summary>
+   <ol><li>Buka aplikasi Smiles, pilih menu <b>Setoran / Deposit</b>.</li><li>Pilih metode yang tersedia di akun. Salah satu panduan resmi Smiles adalah setor tunai melalui ATM Seven Bank dengan QR Code.</li><li>Ikuti instruksi pada aplikasi dan layar ATM sampai transaksi selesai.</li><li>Periksa saldo dompet Smiles sebelum mulai mengirim uang.</li></ol>
+   <p>Metode deposit dan instruksi yang muncul dapat berbeda sesuai akun. Ikuti detail rekening, kode, atau QR yang ditampilkan langsung di aplikasi—jangan memakai detail setoran dari orang lain.</p>
+  </details>
+  <details>
+   <summary><span class="smiles-step-no">03</span> Tambahkan penerima di Indonesia</summary>
+   <ol><li>Pilih menu penerima atau <b>Tambah penerima</b>.</li><li>Pilih negara tujuan Indonesia.</li><li>Pilih metode <b>Transfer ke Rekening Bank</b> atau <b>Pengambilan Tunai</b>.</li><li>Isi data penerima sesuai dokumen dan instruksi aplikasi.</li></ol>
+  </details>
+  <details>
+   <summary><span class="smiles-step-no">04</span> Jika memilih transfer ke rekening bank</summary>
+   <ol><li>Pilih penerima dengan metode rekening bank.</li><li>Masukkan nama pemilik rekening dan nomor rekening dengan teliti. Masukkan nomor rekening, bukan nomor kartu ATM.</li><li>Pilih bank dan isi informasi tambahan jika diminta aplikasi.</li><li>Sebelum mengirim, cocokkan kembali seluruh data penerima. Kesalahan data dapat menyebabkan keterlambatan atau transaksi gagal.</li></ol>
+  </details>
+  <details>
+   <summary><span class="smiles-step-no">05</span> Jika memilih pengambilan uang tunai</summary>
+   <ol><li>Pilih penerima dengan metode <b>Pengambilan Tunai / Cash Pickup</b>.</li><li>Pilih lokasi pengambilan yang tersedia di aplikasi. Periksa nama dan lokasi cabang sebelum konfirmasi; pilihan di Indonesia dapat terbatas pada cabang BRI yang didukung.</li><li>Setelah mengirim, tunggu notifikasi bahwa uang sudah siap diambil.</li><li>Penerima membawa nomor referensi transaksi, jumlah uang yang dikirim, nama pengirim, dan identitas resmi yang masih berlaku.</li><li>Penerima mengambil uang di lokasi yang tercantum pada detail transaksi.</li></ol>
+  </details>
+  <details>
+   <summary><span class="smiles-step-no">06</span> Lakukan transfer dan simpan bukti</summary>
+   <ol><li>Pada halaman utama, pilih <b>Transfer</b>, lalu pilih penerima terdaftar.</li><li>Masukkan jumlah uang yang ingin dikirim.</li><li>Periksa tujuan, sumber dana, biaya kirim, kurs JPY/IDR, dan jumlah rupiah yang akan diterima.</li><li>Jika semua benar, centang persetujuan dan tekan tombol konfirmasi transfer.</li><li>Buka menu <b>Riwayat</b> untuk memantau status transaksi dan melihat nomor referensi atau resi.</li></ol>
+  </details>
+  <div class="smiles-note"><b>Catatan penting:</b> Kurs, biaya, batas kirim, metode pencairan, dan waktu proses dapat berubah serta bergantung pada tujuan dan penerima. Angka yang tampil pada aplikasi Smiles saat konfirmasi adalah acuan transaksi. Jangan membagikan OTP, kata sandi, atau akses akun kepada siapa pun.</div>
+  <div class="smiles-links">
+   <a href="https://www.smileswallet.com/japan/id/panduan-smiles/transfer/" target="_blank" rel="noopener noreferrer">Panduan resmi transfer ↗</a>
+   <a href="https://www.smileswallet.com/japan/id/panduan-smiles/menerima-uang-anda/" target="_blank" rel="noopener noreferrer">Panduan penerima ↗</a>
+   <a href="https://www.smileswallet.com/japan/id/panduan-smiles/cara-setor/" target="_blank" rel="noopener noreferrer">Panduan isi saldo ↗</a>
+   <a href="https://www.smileswallet.com/japan/id/biaya-kirim/" target="_blank" rel="noopener noreferrer">Cek biaya kirim ↗</a>
+  </div>
+  <div class="smiles-referral">
+   <a href="https://applink.smileswallet.com/invite/WLV5X0" target="_blank" rel="noopener noreferrer">Daftar Smiles ↗</a>
+  </div>
+ </section>
+
+ <h2 class="as-heading">Market Bar Replay</h2>
+ <section class="as-card crypto-home-card financial-replay-card" id="financialReplayCard" aria-labelledby="cryptoHomeTitle"><div class="financial-replay-content">
+  <div class="crypto-home-art terminal-preview" aria-hidden="true">
+   <div class="terminal-top"><span class="terminal-dot"></span><span class="terminal-label">MARKET OVERVIEW</span><span class="terminal-live"><i></i> LIVE PREVIEW</span></div>
+   <div class="terminal-instrument"><div><small>INSTRUMENT</small><strong>BTC / USDT</strong></div><div class="terminal-price"><small>REFERENCE PRICE</small><strong>67,482.90</strong><em>+2.48%</em></div></div>
+   <div class="terminal-chart">
+    <div class="terminal-chart-grid"></div>
+    <div class="terminal-price-axis"><span>68,000</span><span>67,500</span><span>67,000</span><span>66,500</span></div>
+    <div class="terminal-candles">
+     <span class="candle up" style="--x:4%;--h:34%;--w:12%;--d:2.1s"></span><span class="candle down" style="--x:10%;--h:27%;--w:19%;--d:2.8s"></span><span class="candle up" style="--x:16%;--h:42%;--w:26%;--d:2.4s"></span><span class="candle up" style="--x:22%;--h:32%;--w:16%;--d:3s"></span><span class="candle down" style="--x:28%;--h:24%;--w:22%;--d:2.6s"></span><span class="candle up" style="--x:34%;--h:48%;--w:20%;--d:2.2s"></span><span class="candle up" style="--x:40%;--h:39%;--w:15%;--d:3.1s"></span><span class="candle down" style="--x:46%;--h:29%;--w:25%;--d:2.5s"></span><span class="candle up" style="--x:52%;--h:55%;--w:18%;--d:2s"></span><span class="candle up" style="--x:58%;--h:43%;--w:24%;--d:2.7s"></span><span class="candle down" style="--x:64%;--h:31%;--w:17%;--d:3.2s"></span><span class="candle up" style="--x:70%;--h:61%;--w:23%;--d:2.3s"></span><span class="candle up" style="--x:76%;--h:49%;--w:19%;--d:2.9s"></span><span class="candle down" style="--x:82%;--h:36%;--w:26%;--d:2.4s"></span><span class="candle up" style="--x:88%;--h:67%;--w:21%;--d:2.1s"></span><span class="candle up" style="--x:94%;--h:54%;--w:15%;--d:3s"></span>
+    </div>
+    <div class="terminal-trend"></div><span class="terminal-last-price">67,482.90</span>
+   </div>
+   <div class="terminal-chart-footer"><span>1H</span><span>4H</span><span class="is-selected">1D</span><span>1W</span><span>1M</span><small>HISTORICAL MARKET DATA</small></div>
+   <div class="terminal-scanline"></div>
+  </div>
+  <div class="crypto-home-copy">
+   <span class="crypto-eyebrow">MARKET SIMULATION · MULTI-MARKET</span>
+   <h3 id="cryptoHomeTitle">Latih strategi dari pergerakan crypto, forex, dan gold.</h3>
+   <p>Putar ulang candle historis dari Binance Spot dan Binance Futures untuk crypto, USD/IDR (kurs USDT/IDR), dan emas (XAUUSDT).</p>
+   <div class="crypto-home-tags"><span>BTC/USDT</span><span>ETH/USDT</span><span>USD/IDR</span><span>XAU/USD</span><span>Virtual trading</span></div>
+   <a class="crypto-home-button" href="replay.html">Buka Market Bar Replay <span aria-hidden="true">↗</span></a>
+  </div>
+ </div><div class="financial-replay-lock" id="financialReplayLock" hidden><div class="financial-lock-icon" aria-hidden="true">⌑</div><strong>Market Bar Replay terkunci</strong><p>Masuk ke akun PRATAMA SPACE untuk membuka fitur simulasi dan replay market.</p><button type="button" id="financialLoginButton">Login untuk Membuka</button><small id="financialLoginError" role="status"></small></div></section>
+
+
+</main><footer><span>© <span id="year"></span> PRATAMA SPACE — Rendi Pratama</span><a href="index.html">Kembali ke beranda ↑</a></footer><script src="scripts/core/chrome.js" defer></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="scripts/services/supabase-config.js" defer></script><script src="scripts/features/community/community.js" defer></script></body></html>

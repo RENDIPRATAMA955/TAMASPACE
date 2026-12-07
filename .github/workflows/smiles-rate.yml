@@ -1,0 +1,45 @@
+name: Perbarui kurs Smiles JPY-IDR
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/smiles-rate.yml'
+      - 'scripts/automation/update-smiles-rate.py'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: smiles-rate-update
+  cancel-in-progress: true
+
+jobs:
+  update-rate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch published Smiles rate
+        run: python scripts/automation/update-smiles-rate.py
+
+      - name: Commit rate changes and redeploy website
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "pratama-space-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/smiles-jpy-idr.json
+          if git diff --cached --quiet; then
+            echo "Kurs Smiles belum berubah; tidak perlu commit atau deploy."
+          else
+            git commit -m "Perbarui kurs Smiles JPY-IDR"
+            git push
+            gh workflow run deploy-pages.yml --ref main
+          fi

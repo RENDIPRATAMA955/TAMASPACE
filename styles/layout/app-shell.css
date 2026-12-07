@@ -1,0 +1,503 @@
+/* PRATAMA SPACE — kerangka aplikasi: tab bawah, dashboard, hub Profil.
+   Berdiri sendiri (tidak bergantung pada variabel style.css / flashcards.css). */
+:root{
+  --as-bg:#050711;
+  --as-cyan:#6ddcff;
+  --as-blue:#5792ff;
+  --as-text:#f5f7ff;
+  --as-muted:#9ba9c4;
+  --as-line:rgba(190,211,255,.2);
+  --as-card:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));
+}
+
+/* Perpindahan halaman yang halus (Chrome, Edge, Safari 18.2+). Browser lain tetap pindah biasa. */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.01ms!important}}
+
+body.as-app{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
+
+/* ===== Tab bawah ===== */
+.as-tabbar{
+  position:fixed;z-index:40;left:50%;transform:translateX(-50%) translateY(0);
+  bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  width:min(calc(100% - 16px),620px);
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:6px;
+  border:1px solid rgba(218,231,255,.28);border-radius:24px;
+  background:rgba(8,14,30,.72);
+  -webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.17),0 16px 42px rgba(0,0,0,.42),0 0 32px rgba(47,123,255,.16);
+  transition:transform .34s cubic-bezier(.2,.75,.25,1),opacity .25s ease,filter .25s ease;
+  will-change:transform,opacity;
+  view-transition-name:as-tabbar;
+}
+.as-tabbar.is-hidden{
+  transform:translateX(-50%) translateY(calc(100% + 26px));
+  opacity:0;filter:blur(5px);pointer-events:none;
+}
+.as-tab{
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:8px 2px 7px;border-radius:18px;color:#8fa2c4;text-decoration:none;
+  font-size:.62rem;font-weight:650;line-height:1.2;letter-spacing:.01em;
+  -webkit-tap-highlight-color:transparent;transition:color .2s,background .2s,box-shadow .2s;
+}
+.as-tab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.as-tab:active svg{transform:scale(.88)}
+.as-tab.is-active{color:#e8f9ff;background:linear-gradient(180deg,rgba(58,141,255,.2),rgba(109,220,255,.07));box-shadow:inset 0 0 0 1px rgba(109,220,255,.28)}
+.as-tab::before{content:"";position:absolute;top:3px;left:50%;width:18px;height:3px;border-radius:99px;background:var(--as-cyan);box-shadow:0 0 10px rgba(109,220,255,.75);opacity:0;transform:translateX(-50%) scaleX(.35);transition:opacity .22s ease,transform .28s cubic-bezier(.2,.75,.25,1)}
+.as-tab.is-active::before{opacity:1;transform:translateX(-50%) scaleX(1)}
+.as-tab.is-active svg{color:var(--as-cyan);filter:drop-shadow(0 0 6px rgba(109,220,255,.65))}
+.as-tab:focus-visible{outline:2px solid var(--as-cyan);outline-offset:1px}
+@media(max-width:390px){.as-tab{font-size:.52rem;gap:2px;padding:7px 0 6px}.as-tab svg{width:19px;height:19px}}
+@media(prefers-reduced-motion:reduce){.as-tabbar,.as-tab,.as-tab svg,.as-tab::before{transition:none!important}.as-tabbar.is-hidden{filter:none}}
+/* Sembunyikan tab saat jendela (modal) flashcard terbuka */
+body:has(.modal-backdrop:not([hidden])) .as-tabbar{display:none}
+
+/* ===== Tombol kembali pada sub-halaman Profil ===== */
+.as-back{display:inline-flex;align-items:center;gap:6px;margin:0 0 16px;padding:7px 14px;border:1px solid var(--as-line);border-radius:999px;background:rgba(255,255,255,.05);color:#bcd0ee;font-size:.74rem;font-weight:650;text-decoration:none}
+.as-back:hover{color:var(--as-cyan);border-color:rgba(109,220,255,.5)}
+
+/* ===== Halaman aplikasi (Beranda & Profil) ===== */
+.as-page{width:min(720px,calc(100% - 32px));margin:0 auto;padding:104px 0 8px;color:var(--as-text)}
+.as-kicker{display:flex;align-items:center;gap:9px;margin:0 0 8px;color:#a8c5ff;font-size:.66rem;font-weight:750;letter-spacing:.18em;text-transform:uppercase}
+.as-kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:#7edcff;box-shadow:0 0 13px #56caff}
+.as-title{margin:0;font-size:clamp(2rem,7.4vw,3.1rem);line-height:1.08;letter-spacing:-.05em;font-weight:800}
+.as-title em{font-style:normal;background:linear-gradient(100deg,#f2fbff,#70dcff 62%,#a9bfff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.as-lead{margin:10px 0 0;color:var(--as-muted);font-size:.92rem;line-height:1.7}
+.as-heading{margin:26px 2px 10px;color:#8eb2d4;font-size:.62rem;font-weight:850;letter-spacing:.19em;text-transform:uppercase}
+
+.as-card{position:relative;padding:18px;border:1px solid var(--as-line);border-radius:20px;background:var(--as-card);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.as-card h2,.as-card h3{margin:0}
+.as-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.as-label{color:#83b9da;font-size:.58rem;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+.as-link{color:var(--as-cyan);font-size:.72rem;font-weight:700;text-decoration:none;white-space:nowrap}
+.as-link:hover{text-decoration:underline}
+.as-grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.as-grid>.as-wide{grid-column:1/-1}
+
+/* Progres kanji */
+.as-progress{display:flex;align-items:center;gap:18px}
+.as-ring{--p:0;position:relative;flex:none;width:92px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--as-cyan) calc(var(--p)*1%),rgba(255,255,255,.09) 0)}
+.as-ring b{display:grid;place-items:center;width:calc(100% - 14px);aspect-ratio:1;border-radius:50%;background:#0a1226;font-size:1.2rem;letter-spacing:-.04em}
+.as-progress-copy strong{display:block;font-size:1.35rem;letter-spacing:-.04em}
+.as-progress-copy span{display:block;margin-top:2px;color:var(--as-muted);font-size:.8rem;line-height:1.5}
+.as-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid rgba(115,223,255,.6);border-radius:999px;background:linear-gradient(110deg,#1559aa,#087f9e);color:#fff;font:inherit;font-size:.78rem;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 8px 26px rgba(8,127,158,.2)}
+.as-btn:active{transform:scale(.97)}
+.as-btn.is-quiet{border-color:var(--as-line);background:rgba(255,255,255,.06);color:#c3d5ee;box-shadow:none}
+.as-btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+/* Poin & level */
+.as-stat strong{display:block;margin:6px 0 2px;font-size:1.7rem;letter-spacing:-.05em}
+.as-stat small{display:block;color:var(--as-muted);font-size:.7rem;line-height:1.45}
+.as-bar{height:5px;margin-top:10px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.as-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--as-blue),var(--as-cyan))}
+
+/* Tugas */
+.as-tasks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.as-task{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(255,255,255,.04)}
+.as-task button{flex:none;width:24px;height:24px;border-radius:8px;border:1.5px solid rgba(109,220,255,.55);background:transparent;color:transparent;font:inherit;font-size:.8rem;font-weight:900;line-height:1;cursor:pointer;display:grid;place-items:center}
+.as-task button:focus-visible{outline:2px solid var(--as-cyan);outline-offset:2px}
+.as-task span{min-width:0;overflow-wrap:anywhere;font-size:.88rem;line-height:1.45}
+.as-empty{margin:0;color:var(--as-muted);font-size:.84rem;line-height:1.6}
+
+/* Jalan pintas */
+.as-quick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.as-tile{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--as-line);border-radius:20px;background:var(--as-card);color:var(--as-text);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .2s,border-color .2s}
+.as-tile:active{transform:scale(.97)}
+.as-tile:hover{border-color:rgba(109,220,255,.5)}
+.as-tile svg{width:26px;height:26px;fill:none;stroke:var(--as-cyan);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.as-tile strong{display:block;font-size:.92rem;letter-spacing:-.01em}
+.as-tile small{display:block;margin-top:2px;color:var(--as-muted);font-size:.72rem;line-height:1.4}
+
+/* Hub Profil */
+.as-profile-head{display:flex;align-items:center;gap:18px}
+.as-avatar{flex:none;width:92px;height:92px;border-radius:50%;overflow:hidden;border:2px solid rgba(109,220,255,.5);box-shadow:0 0 30px rgba(87,146,255,.28)}
+.as-avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.as-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.as-chips span{padding:4px 10px;border:1px solid rgba(109,220,255,.3);border-radius:999px;background:rgba(109,220,255,.08);color:#bfeaff;font-size:.6rem;font-weight:800;letter-spacing:.08em}
+.as-list{display:grid;gap:10px}
+.as-row{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--as-line);border-radius:18px;background:var(--as-card);color:var(--as-text);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.as-row:active{transform:scale(.985)}
+.as-row:hover{border-color:rgba(109,220,255,.5)}
+.as-row svg.as-ico{flex:none;width:24px;height:24px;fill:none;stroke:var(--as-cyan);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.as-row div{flex:1;min-width:0}
+.as-row strong{display:block;font-size:.95rem}
+.as-row small{display:block;margin-top:1px;color:var(--as-muted);font-size:.75rem;line-height:1.4}
+.as-row .as-chev{flex:none;color:#7f94b2;font-size:1.1rem}
+.as-hint{margin:12px 2px 0;color:var(--as-muted);font-size:.78rem;line-height:1.6}
+
+@media(max-width:380px){.as-progress{gap:14px}.as-ring{width:80px}}
+@media(min-width:720px){.as-page{padding-top:118px}}
+.as-btn[hidden]{display:none}
+
+/* Berita */
+.as-news-tabs{display:flex;gap:6px;padding:4px;border:1px solid var(--as-line);border-radius:14px;background:#ffffff06}
+.as-news-tabs button{flex:1;min-height:36px;border:0;border-radius:10px;background:transparent;color:#9fb1cb;font:inherit;font-size:.74rem;font-weight:750;cursor:pointer}
+.as-news-tabs button.is-active{background:linear-gradient(110deg,#1c4772,#34305f);color:#f2f7ff}
+.as-news-list{margin:12px 0 0;padding:0;list-style:none}
+.as-news-item{display:block;padding:12px 2px;border-top:1px solid #ffffff12;color:inherit;text-decoration:none}
+.as-news-list li:first-child .as-news-item{border-top:0}
+.as-news-item strong{display:block;font-size:.88rem;line-height:1.45;font-weight:650}
+.as-news-item span{display:block;margin-top:4px;color:#8fa3c0;font-size:.68rem}
+.as-news-item:hover strong{color:#7fdcff}
+.as-news-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.as-news-foot small{color:#7f93b1;font-size:.64rem}
+.as-news-foot button{padding:7px 12px;border:1px solid var(--as-line);border-radius:99px;background:transparent;color:#bcd6f5;font:inherit;font-size:.7rem;cursor:pointer}
+.as-news-tabs button{font-size:.7rem;padding:0 4px}
+
+
+/* Identitas pembuat di Beranda */
+.as-creator{margin-bottom:24px}
+.as-creator .as-profile-head{align-items:center;gap:18px}
+.as-creator .as-avatar{width:108px;height:124px;border-radius:18px;flex:none}
+.as-creator .as-avatar img{object-position:center 16%}
+.as-creator-copy{min-width:0}
+.as-creator-copy h3{margin:5px 0 6px;font-size:1.18rem;letter-spacing:-.03em}
+.as-creator-copy p{margin:0 0 10px;color:var(--as-muted);font-size:.8rem;line-height:1.65}
+.as-creator-copy .as-link{display:inline-flex;margin-top:1px}
+@media(max-width:420px){
+ .as-creator .as-profile-head{align-items:flex-start;gap:13px}
+ .as-creator .as-avatar{width:86px;height:106px;border-radius:15px}
+ .as-creator-copy h3{font-size:1.03rem}
+ .as-creator-copy p{font-size:.74rem}
+}
+.as-progress-copy .as-streak{margin-top:6px;color:#ffb27a;font-size:.74rem;font-weight:650}
+
+/* ===== Banner sambutan pengunjung baru ===== */
+.as-welcome-overlay{position:fixed;z-index:1000;inset:0;display:grid;place-items:center;padding:22px;background:rgba(2,6,18,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);animation:as-welcome-fade .28s ease both}
+.as-welcome-ad{position:relative;width:min(100%,430px);overflow:hidden;padding:28px 28px 25px;border:1px solid rgba(109,220,255,.36);border-radius:26px;background:radial-gradient(ellipse at 90% 0%,rgba(55,133,255,.28),transparent 48%),linear-gradient(145deg,#111e39,#080e1e 72%);box-shadow:0 30px 100px rgba(0,0,0,.65),0 0 45px rgba(64,151,255,.13);text-align:center;color:#f5f8ff;animation:as-welcome-rise .42s cubic-bezier(.2,.8,.2,1) both}
+.as-welcome-close{position:absolute;top:12px;right:13px;width:36px;height:36px;border:1px solid rgba(220,235,255,.18);border-radius:50%;background:rgba(255,255,255,.06);color:#dce9ff;font-size:1.5rem;line-height:1;cursor:pointer}
+.as-welcome-orbit{position:relative;width:100%;height:74px;margin:2px auto 12px;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 130%,rgba(19,115,255,.7),transparent 62%),linear-gradient(115deg,#07142f,#0d2d66 55%,#07142f)}.as-welcome-orbit::before,.as-welcome-orbit::after{content:"";position:absolute;left:50%;top:50%;width:210px;height:58px;border:1px solid rgba(91,210,255,.8);border-radius:50%;transform:translate(-50%,-50%) rotate(-15deg);box-shadow:0 0 15px rgba(55,177,255,.4)}.as-welcome-orbit::after{width:270px;height:78px;border-color:rgba(50,116,255,.45);transform:translate(-50%,-50%) rotate(18deg)}.as-welcome-planet{position:absolute;left:calc(50% - 16px);top:13px;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#d9f7ff,#48bfff 36%,#1455b6 72%,#071d50);box-shadow:0 0 25px #2b9cff}.as-welcome-rocket{position:absolute;z-index:1;left:calc(50% + 45px);top:17px;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#f5fcff,#6edaff);color:#07529d;font-size:1.3rem;font-weight:900;transform:rotate(-25deg);box-shadow:0 0 18px rgba(91,210,255,.55)}.as-welcome-tag{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid rgba(109,220,255,.22);border-radius:999px;background:rgba(109,220,255,.07);color:#9ddfff;font-size:.57rem;font-weight:850;letter-spacing:.14em}
+.as-welcome-tag i{width:6px;height:6px;border-radius:50%;background:#72e1ff;box-shadow:0 0 10px #72e1ff}
+.as-welcome-mark{display:grid;place-items:center;width:58px;height:58px;margin:23px auto 14px;border:1px solid rgba(128,199,255,.5);border-radius:18px;background:linear-gradient(145deg,#1d4d88,#102344);box-shadow:0 0 28px rgba(66,151,255,.22);font-size:2rem;font-weight:900;letter-spacing:-.1em}
+.as-welcome-mark span{color:#6ddcff}
+.as-welcome-eyebrow{margin:0 0 9px;color:#80c9f5;font-size:.58rem;font-weight:850;letter-spacing:.2em}
+.as-welcome-ad h2{max-width:330px;margin:0 auto;font-size:clamp(1.8rem,7vw,2.45rem);line-height:1.12;letter-spacing:-.055em}
+.as-welcome-ad h2 span{display:block;color:#8cddff}
+.as-welcome-ad>p:not(.as-welcome-eyebrow){max-width:330px;margin:15px auto 22px;color:#aab9d2;font-size:.86rem;line-height:1.75}
+.as-welcome-cta{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:46px;padding:0 21px;border:1px solid rgba(123,218,255,.6);border-radius:999px;background:linear-gradient(105deg,#1857a8,#087e9d);color:#fff;font-size:.78rem;font-weight:800;box-shadow:0 10px 28px rgba(8,127,158,.24)}
+.as-welcome-cta span{color:#a6edff;font-size:1rem}
+.as-welcome-foot{display:block;margin-top:23px;color:#7185a7;font-size:.53rem;font-weight:800;letter-spacing:.22em}
+.as-welcome-overlay.is-closing{animation:as-welcome-fade .2s ease reverse both}
+.as-welcome-overlay.is-closing .as-welcome-ad{animation:as-welcome-rise .2s ease reverse both}
+@keyframes as-welcome-fade{from{opacity:0}to{opacity:1}}
+@keyframes as-welcome-rise{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.as-welcome-overlay,.as-welcome-ad{animation:none!important}}
+@media(max-width:380px){.as-welcome-ad{padding:30px 21px 22px;border-radius:22px}}
+
+
+/* Banner sambutan memakai poster final PRATAMA SPACE (rasio 1:1). */
+.as-welcome-ad{width:min(100%,480px);max-height:calc(100dvh - 36px);padding:0;overflow:visible;border:0;border-radius:22px;background:transparent;box-shadow:0 28px 90px rgba(0,0,0,.68);text-align:left}
+.as-welcome-poster-link{display:block;width:100%;max-height:calc(100dvh - 36px);overflow:hidden;border:1px solid rgba(109,220,255,.45);border-radius:22px;background:#06153b;box-shadow:0 0 42px rgba(40,137,255,.24)}
+.as-welcome-poster{display:block;width:100%;height:auto;max-height:calc(100dvh - 36px);object-fit:contain;border-radius:21px}
+.as-welcome-close{z-index:2;top:10px;right:10px;width:38px;height:38px;border:1px solid rgba(255,255,255,.42);background:rgba(3,12,35,.78);color:#fff;box-shadow:0 3px 14px rgba(0,0,0,.35)}
+@media(max-width:520px){.as-welcome-overlay{padding:14px}.as-welcome-ad,.as-welcome-poster-link{border-radius:18px}.as-welcome-poster{border-radius:17px}}
+
+
+/* ===== Ukuran bottom navigation seragam di semua halaman ===== */
+.as-tabbar{
+  box-sizing:border-box;
+  width:min(calc(100% - 20px),720px);
+  height:78px;
+  min-height:78px;
+  max-height:78px;
+  padding:6px;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  grid-template-rows:minmax(0,1fr);
+  align-items:stretch;
+  gap:3px;
+}
+.as-tabbar,.as-tabbar *{box-sizing:border-box}
+.as-tab{
+  min-width:0;
+  min-height:0;
+  height:100%;
+  padding:7px 1px 6px;
+  gap:4px;
+  justify-content:center;
+  overflow:hidden;
+  white-space:nowrap;
+  font-size:9px;
+  line-height:1.1;
+}
+.as-tab svg{
+  display:block;
+  flex:0 0 20px;
+  width:20px;
+  height:20px;
+}
+@media(max-width:390px){
+  .as-tab{font-size:8px;padding:6px 0 5px;gap:3px}
+  .as-tab svg{flex-basis:19px;width:19px;height:19px}
+}
+@media(max-width:350px){
+  .as-tab{font-size:7px;letter-spacing:-.02em}
+}
+
+
+/* ===== Liquid Glass Navigation — iOS-inspired interaction ===== */
+.as-tabbar{
+  background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.045) 42%,rgba(5,12,28,.68))!important;
+  border:1px solid rgba(225,242,255,.34)!important;
+  -webkit-backdrop-filter:blur(30px) saturate(1.9)!important;
+  backdrop-filter:blur(30px) saturate(1.9)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05),0 18px 48px rgba(0,0,0,.42),0 0 34px rgba(70,160,255,.13)!important;
+  isolation:isolate;
+  overflow:hidden;
+}
+.as-tabbar::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.2),transparent 38%),linear-gradient(110deg,transparent 15%,rgba(255,255,255,.055) 48%,transparent 78%);
+}
+.as-tab{
+  transform:translateZ(0);
+  transition:transform .34s cubic-bezier(.2,.85,.25,1.25),color .24s ease,background .28s ease,box-shadow .28s ease;
+  transform-origin:center;
+  user-select:none;
+  touch-action:manipulation;
+}
+.as-tab:active{
+  transform:scale(.91);
+  background:rgba(220,242,255,.13);
+  box-shadow:inset 0 1px 8px rgba(255,255,255,.12),0 0 18px rgba(109,220,255,.12);
+}
+.as-tab svg{
+  transition:transform .38s cubic-bezier(.2,.85,.25,1.3),filter .28s ease;
+  will-change:transform;
+}
+.as-tab:active svg{transform:scale(1.16)}
+.as-tab.is-active{
+  background:linear-gradient(145deg,rgba(135,211,255,.23),rgba(74,140,255,.11))!important;
+  border:1px solid rgba(190,231,255,.23);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.19),inset 0 -5px 14px rgba(67,151,255,.08),0 3px 16px rgba(65,158,255,.12)!important;
+}
+.as-tab.is-active::after{
+  content:"";position:absolute;inset:1px;border-radius:17px;pointer-events:none;
+  background:linear-gradient(145deg,rgba(255,255,255,.10),transparent 52%);
+}
+.as-tab.is-active::before{
+  top:2px;width:22px;height:2px;
+  box-shadow:0 0 12px rgba(109,220,255,.95),0 0 24px rgba(109,220,255,.4);
+}
+.as-tab.is-active svg{transform:translateY(-1px) scale(1.04)}
+@media(hover:hover) and (pointer:fine){
+  .as-tab:hover{color:#eafaff;background:rgba(255,255,255,.075)}
+  .as-tab:hover svg{transform:translateY(-2px) scale(1.06)}
+}
+@media(max-width:390px){
+  .as-tabbar{padding:5px;border-radius:22px}
+  .as-tab{border-radius:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .as-tab,.as-tab svg{transition:none!important}
+  .as-tab:active,.as-tab:active svg{transform:none!important}
+}
+
+
+/* ===== Liquid Glass draggable bubble ===== */
+.as-tabbar{position:fixed;touch-action:pan-y;overflow:hidden}
+.as-glass-bubble{
+  position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:0;
+  border:1px solid rgba(205,238,255,.42);border-radius:17px;
+  background:linear-gradient(145deg,rgba(213,244,255,.28),rgba(93,166,255,.15) 58%,rgba(255,255,255,.08));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.48),inset 0 -8px 16px rgba(81,164,255,.12),0 0 20px rgba(103,197,255,.2),0 5px 16px rgba(0,0,0,.12);
+  pointer-events:none;opacity:0;will-change:transform,width;
+  transition:opacity .2s ease,transform .48s cubic-bezier(.22,1.35,.36,1),width .32s cubic-bezier(.22,1.2,.36,1);
+}
+.as-tabbar .as-tab{z-index:1;background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.as-tabbar .as-tab.is-active{color:#effaff}
+.as-tabbar .as-tab.is-active::after{background:linear-gradient(145deg,rgba(255,255,255,.13),transparent 60%)}
+.as-tabbar .as-tab.is-active::before{opacity:1}
+.as-tabbar .as-glass-bubble{opacity:1}
+.as-tabbar.is-dragging .as-glass-bubble{
+  transform-origin:center;filter:brightness(1.14) saturate(1.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.58),0 0 25px rgba(103,197,255,.34),0 8px 24px rgba(0,0,0,.2);
+}
+.as-tabbar .as-glass-bubble.is-pressed{filter:brightness(1.12);transform-origin:center}
+.as-tabbar.is-dragging .as-tab{transition:color .12s ease}
+.as-tabbar.is-dragging .as-tab.is-active svg{transform:translateY(-1px) scale(1.12)}
+@media(prefers-reduced-motion:reduce){
+  .as-glass-bubble{transition:none!important}
+}
+
+
+/* ===== Drag navigation: cegah teks terseleksi saat gelembung ditarik ===== */
+.as-tabbar,
+.as-tabbar *,
+.as-tabbar::before,
+.as-tabbar::after {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none;
+}
+.as-tabbar {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.as-tabbar.is-dragging {
+  cursor: grabbing;
+}
+.as-tabbar .as-tab {
+  -webkit-user-drag: none;
+  user-select: none !important;
+  touch-action: pan-y;
+}
+.as-tabbar .as-tab svg,
+.as-tabbar .as-tab span {
+  pointer-events: none;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+
+/* ===== Liquid Lens: pembesaran dan riak cair di tepi bubble ===== */
+.as-tabbar .as-glass-bubble {
+  overflow: visible;
+  isolation: isolate;
+  border-radius: 19px;
+  transition:
+    opacity .2s ease,
+    transform .48s cubic-bezier(.22,1.35,.36,1),
+    width .32s cubic-bezier(.22,1.2,.36,1),
+    border-radius .24s ease,
+    filter .24s ease;
+}
+.as-tabbar .as-glass-bubble::before,
+.as-tabbar .as-glass-bubble::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: -3px;
+  border-radius: inherit;
+  opacity: 0;
+  transform: scale(.88);
+}
+.as-tabbar .as-glass-bubble::before {
+  border: 1px solid rgba(207,242,255,.7);
+  box-shadow:
+    0 0 7px rgba(134,218,255,.5),
+    inset 0 0 8px rgba(195,237,255,.28);
+}
+.as-tabbar .as-glass-bubble::after {
+  inset: -7px;
+  border: 1px solid rgba(151,218,255,.36);
+  filter: blur(1.5px);
+}
+.as-tabbar .as-glass-bubble.is-pressed {
+  border-radius: 25px 16px 24px 17px;
+  filter: brightness(1.2) saturate(1.35);
+}
+.as-tabbar .as-glass-bubble.is-pressed::before {
+  opacity: 1;
+  animation: as-liquid-lens .62s cubic-bezier(.2,.8,.25,1) both;
+}
+.as-tabbar .as-glass-bubble.is-pressed::after {
+  opacity: 1;
+  animation: as-liquid-ripple .72s ease-out both;
+}
+.as-tabbar.is-dragging .as-glass-bubble {
+  border-radius: 23px 16px 22px 17px;
+  filter: brightness(1.18) saturate(1.42);
+}
+.as-tabbar.is-dragging .as-glass-bubble::before {
+  opacity: .95;
+  transform: scale(1.035,.92);
+  animation: as-liquid-edge 1.15s ease-in-out infinite alternate;
+}
+.as-tabbar.is-dragging .as-glass-bubble::after {
+  opacity: .72;
+  transform: scale(1.08,.96);
+  animation: as-liquid-edge 1.15s ease-in-out infinite alternate-reverse;
+}
+.as-tabbar.is-dragging .as-tab.is-active svg {
+  filter: drop-shadow(0 0 7px rgba(150,224,255,.7));
+  transform: translateY(-2px) scale(1.18);
+}
+@keyframes as-liquid-lens {
+  0% { transform: scale(.86); border-radius: 30% 70% 65% 35% / 55% 35% 65% 45%; }
+  55% { transform: scale(1.12); border-radius: 48% 52% 42% 58% / 42% 58% 42% 58%; }
+  100% { transform: scale(1); border-radius: inherit; }
+}
+@keyframes as-liquid-ripple {
+  0% { transform: scale(.82); opacity: .8; }
+  100% { transform: scale(1.16); opacity: 0; }
+}
+@keyframes as-liquid-edge {
+  0% { border-radius: 28% 72% 60% 40% / 55% 38% 62% 45%; }
+  100% { border-radius: 62% 38% 35% 65% / 38% 60% 40% 62%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .as-tabbar .as-glass-bubble::before,
+  .as-tabbar .as-glass-bubble::after { animation: none !important; }
+}
+
+
+/* ===== Final navigation polish: one glass outline + uniform icon sizing ===== */
+.as-tabbar .as-tab{
+  border:0 !important;
+  outline:none !important;
+  box-shadow:none !important;
+}
+.as-tabbar .as-tab.is-active{
+  border:0 !important;
+  outline:none !important;
+  box-shadow:none !important;
+  background:transparent !important;
+}
+.as-tabbar .as-tab.is-active::after{
+  content:none !important;
+  display:none !important;
+}
+.as-tabbar .as-tab:focus-visible{
+  outline:none !important;
+}
+.as-tabbar .as-glass-bubble{
+  border:1px solid rgba(205,238,255,.48);
+}
+.as-tabbar .as-glass-bubble::before,
+.as-tabbar .as-glass-bubble::after{
+  content:none !important;
+  display:none !important;
+  animation:none !important;
+}
+.as-tabbar .as-glass-bubble.is-pressed,
+.as-tabbar.is-dragging .as-glass-bubble{
+  border-radius:20px;
+}
+.as-tabbar .as-tab svg,
+.as-tabbar .as-tab.is-active svg,
+.as-tabbar.is-dragging .as-tab.is-active svg{
+  flex:0 0 20px !important;
+  width:20px !important;
+  height:20px !important;
+  min-width:20px;
+  min-height:20px;
+  transform:none !important;
+}
+@media(max-width:390px){
+  .as-tabbar .as-tab svg,
+  .as-tabbar .as-tab.is-active svg,
+  .as-tabbar.is-dragging .as-tab.is-active svg{
+    flex-basis:20px !important;
+    width:20px !important;
+    height:20px !important;
+  }
+}
+
+
+/* ===== Topbar auto-hide: use top offset for reliable iOS Safari movement ===== */
+header.topbar,.topbar{
+  transition:top .34s cubic-bezier(.2,.75,.25,1),opacity .25s ease,filter .25s ease !important;
+  will-change:top,opacity;
+}
+header.topbar.is-hidden,.topbar.is-hidden{
+  top:-160px !important;
+  transform:translateX(-50%) !important;
+  opacity:0;
+  filter:blur(5px);
+  pointer-events:none;
+}
+@media(prefers-reduced-motion:reduce){
+  header.topbar,.topbar{transition:none!important}
+}

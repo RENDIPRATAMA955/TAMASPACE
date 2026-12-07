@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050711">
+<meta name="description" content="Pusat belajar bahasa Jepang: langkah hari ini, jalur belajar, kanji dan kosakata.">
+<title>Belajar — PRATAMA SPACE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/layout/chrome.css"><link rel="stylesheet" href="styles/pages/learning/kanji-learning.css">
+<link rel="stylesheet" href="styles/core/multipage.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="styles/layout/app-shell.css?v=106-draggable-bubble"><link rel="stylesheet" href="styles/effects/liquid-glass.css?v=127-rounded-navigation">
+<script src="scripts/features/learning/belajar.js" defer></script>
+<script src="scripts/core/chrome.js" defer></script><script src="scripts/core/app-shell.js?v=106-draggable-bubble" defer></script>
+<script src="scripts/core/i18n.js" defer></script><script src="scripts/core/sound-manager.js" defer></script><script src="scripts/services/auth-gate.js"></script></head>
+<body class="kanji-page">
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="stars" aria-hidden="true"></div>
+<header class="topbar">
+ <a class="wordmark" href="index.html">PRATAMA <span>SPACE</span><small>PERSONAL LEARNING SPACE</small></a>
+ 
+</header>
+<main class="kanji-shell hub">
+  <section class="kanji-hero kanji-hero-compact">
+    <div class="k-eyebrow"><span></span> PRATAMA ACADEMY · JAPANESE</div>
+    <div class="hero-copy"><div><h1>Pusat <em>Belajar.</em></h1><p>Bingung mulai dari mana? Ikuti langkah di bawah, satu per satu.</p></div><div class="hero-kanji" aria-hidden="true">学</div></div>
+  </section>
+
+  <section class="hub-next" id="hubNext" aria-live="polite">
+    <span class="k-label">LANGKAH HARI INI</span>
+    <h2 id="nextTitle">Memuat…</h2>
+    <p id="nextText"></p>
+    <a class="primary-action hub-cta" id="nextCta" href="flashcards.html">Mulai</a>
+  </section>
+
+  <section class="learning-overview learning-overview-compact" aria-label="Streak belajar">
+    <div class="streak-strip" id="streakStrip"><div class="streak-main"><span class="streak-flame" aria-hidden="true">🔥</span><div><strong id="streakCount">0</strong><small id="streakLabel">mulai streak hari ini</small></div></div><div class="streak-goal"><span id="goalText">0 / 10 kartu hari ini</span><div class="progress-track"><i id="goalBar"></i></div></div><div class="streak-dots" id="streakDots" aria-label="7 hari terakhir"></div></div>
+  </section>
+
+  <section class="hub-section">
+    <div class="section-heading"><div><span class="k-label">JALUR BELAJAR</span><h2>Urutan yang disarankan</h2></div></div>
+    <ol class="hub-path" id="hubPath"></ol>
+  </section>
+
+  <section class="hub-section">
+    <div class="section-heading"><div><span class="k-label">CARA KERJANYA</span><h2>Tiga langkah sederhana</h2></div></div>
+    <div class="hub-how">
+      <article><b>1</b><h3>Flashcard</h3><p>Lihat kata atau kanji, ketuk untuk melihat arti, lalu tandai "sudah hafal" atau "belum".</p></article>
+      <article><b>2</b><h3>Quiz</h3><p>Uji ingatanmu dengan soal pilihan ganda. Jawaban benar menambah XP.</p></article>
+      <article><b>3</b><h3>Review</h3><p>Kartu yang sulit muncul lagi lebih cepat. Yang sudah hafal muncul makin jarang.</p></article>
+    </div>
+    <p class="hub-tip">Cukup 10 kartu sehari. Konsisten lebih penting dari banyak.</p>
+  </section>
+</main>
+
+<div class="detail-backdrop" id="detailModal" hidden>
+  <section class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detailCharacter">
+    <button class="detail-close" id="closeDetail" type="button" aria-label="Tutup">×</button>
+    <span class="k-label" id="detailLevelLabel">KANJI DETAIL · JLPT N5</span>
+    <strong class="detail-kanji" id="detailCharacter">日</strong>
+    <h2 id="detailMeaning">hari; matahari</h2>
+    <div class="reading-grid"><article><span>ONYOMI · 音読み</span><b id="detailOnyomi">ニチ</b></article><article><span>KUNYOMI · 訓読み</span><b id="detailKunyomi">ひ</b></article></div>
+    <div class="detail-strokes" id="detailStrokes">4 goresan</div>
+    <h3>Contoh kosakata</h3><div class="word-list" id="detailWords"></div>
+  </section>
+</div>
+<footer><span>© <span id="year"></span> PRATAMA SPACE — Rendi Pratama</span><a href="index.html">Kembali ke beranda ↑</a></footer>
+</body>
+</html>

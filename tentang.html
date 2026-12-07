@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050711">
+<meta name="description" content="Mengenal PRATAMA SPACE, ruang belajar dan berkembang yang dibangun oleh Rendi Pratama.">
+<title>About the Platform — PRATAMA SPACE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/core/style.css">
+<link rel="stylesheet" href="styles/layout/chrome.css">
+<link rel="stylesheet" href="styles/core/multipage.css">
+<script src="scripts/core/page-navigation.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="PRATAMA SPACE">
+<link rel="stylesheet" href="styles/layout/app-shell.css?v=106-draggable-bubble"><link rel="stylesheet" href="styles/effects/liquid-glass.css?v=127-rounded-navigation">
+<script src="scripts/core/app-shell.js?v=106-draggable-bubble" defer></script>
+<style>
+.about-platform{width:min(980px,calc(100% - 36px));margin:0 auto;padding:clamp(112px,14vw,150px) 0 76px}
+.about-platform .section-heading{margin-bottom:26px}
+.about-platform .section-heading h2{max-width:720px}
+.about-feature{--spot-x:50%;--spot-y:50%;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(220px,.78fr) minmax(0,1.22fr);gap:clamp(22px,4vw,46px);align-items:center;overflow:hidden;padding:clamp(20px,4vw,38px);border:1px solid #79cfff35;border-radius:26px;background:linear-gradient(145deg,#14223bdc,#091326ed 72%);box-shadow:0 25px 75px #0005,inset 0 1px #fff1;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:border-color .35s,box-shadow .35s,transform .35s}
+.about-feature:before{content:"";position:absolute;z-index:-1;inset:-1px;padding:1px;border-radius:inherit;background:conic-gradient(from var(--beam-angle,0deg),transparent 0 65%,#7eeaff 75%,#4c8cff 83%,transparent 94%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.65;animation:about-beam 8s linear infinite;pointer-events:none}
+.about-feature:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(280px circle at var(--spot-x) var(--spot-y),#69cfff1b,transparent 72%)}
+.about-portrait{position:relative;min-height:330px;max-height:440px;aspect-ratio:4/5;overflow:hidden;border:1px solid #8bdcff55;border-radius:20px;background:radial-gradient(circle at 50% 20%,#315b8b,#0b1730 72%);box-shadow:0 18px 45px #0007,0 0 35px #238cff20;transform:translateY(18px);opacity:0;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.about-feature.is-visible .about-portrait{opacity:1;transform:translateY(0)}
+.about-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 12%;filter:saturate(.88) contrast(1.04);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.about-feature:hover .about-portrait img{transform:scale(1.035)}
+.about-portrait:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#061020b8);pointer-events:none}
+.about-portrait-tag{position:absolute;z-index:1;left:14px;bottom:13px;padding:7px 11px;border:1px solid #b5eaff45;border-radius:999px;background:#071426b8;color:#dff7ff;font-size:.58rem;font-weight:800;letter-spacing:.14em;backdrop-filter:blur(10px)}
+.about-copy{min-width:0;transform:translateY(18px);opacity:0;transition:opacity .8s .12s ease,transform .8s .12s cubic-bezier(.2,.8,.2,1)}
+.about-feature.is-visible .about-copy{opacity:1;transform:translateY(0)}
+.about-overline{display:inline-flex;align-items:center;gap:9px;margin:0 0 13px;color:#83dcff;font-size:.63rem;font-weight:850;letter-spacing:.19em}
+.about-overline:before{content:"";width:22px;height:1px;background:#75dfff;box-shadow:0 0 12px #75dfff}
+.about-copy h3{margin:0;color:#f3f8ff;font-size:clamp(1.75rem,4vw,2.55rem);line-height:1.08;letter-spacing:-.055em}
+.about-copy h3 span{display:block;margin-top:7px;color:#83dcff}
+.about-copy p{margin:19px 0 0;color:#b4c4dc;font-size:clamp(.88rem,1.5vw,.98rem);line-height:1.9}
+.about-copy .about-manifesto{margin-top:17px;padding-left:15px;border-left:2px solid #6bdcff;color:#e2f4ff;font-weight:650;line-height:1.75}
+.about-signature{display:flex;align-items:center;gap:10px;margin-top:24px;color:#829bbd;font-size:.62rem;font-weight:800;letter-spacing:.13em}
+.about-signature:before{content:"";width:27px;height:1px;background:#5e9fc9}
+@keyframes about-beam{to{--beam-angle:360deg}}
+@supports not (background:conic-gradient(from 0deg,red,blue)){.about-feature:before{animation:none}}
+@media(max-width:650px){.about-platform{width:calc(100% - 28px);padding-top:105px}.about-feature{grid-template-columns:1fr;gap:22px;padding:16px;border-radius:21px}.about-portrait{width:min(100%,310px);min-height:0;aspect-ratio:4/4.2;margin:0 auto}.about-copy{padding:0 3px 5px}.about-copy p{font-size:.86rem;margin-top:15px}.about-copy h3{font-size:2rem}}
+@media(prefers-reduced-motion:reduce){.about-feature:before{animation:none}.about-portrait,.about-copy{opacity:1;transform:none;transition:none}.about-portrait img{transition:none}.about-feature:hover .about-portrait img{transform:none}}
+</style>
+<script src="scripts/core/i18n.js" defer></script><script src="scripts/core/sound-manager.js" defer></script></head>
+<body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="stars" aria-hidden="true"></div>
+<header class="topbar">
+ <a class="wordmark" href="index.html">PRATAMA <span>SPACE</span><small>PERSONAL LEARNING SPACE</small></a>
+ 
+</header>
+<main>
+ <section class="about-platform" id="about">
+  <div class="section-heading"><span>ABOUT THE PLATFORM</span><h2>Ruang untuk belajar, berkarya, dan terus berkembang.</h2></div>
+  <article class="about-feature" id="aboutFeature">
+   <div class="about-portrait"><img src="assets/images/foto-rendi.png?v=2" alt="Rendi Pratama, kreator PRATAMA SPACE" loading="lazy"><span class="about-portrait-tag">FOUNDER &amp; CREATOR</span></div>
+   <div class="about-copy">
+    <span class="about-overline">A PERSONAL SPACE, BUILT WITH PURPOSE</span>
+    <h3>Rendi Pratama<small class="creator-name-ja" lang="ja" hidden>レンディ・プラタマ</small><span>PRATAMA SPACE</span></h3>
+    <p>PRATAMA SPACE berawal dari keinginan sederhana: memiliki satu ruang digital untuk belajar hal baru, mengembangkan kemampuan, menyusun ide, dan mencoba berbagai hal melalui teknologi.</p>
+    <p>Di dalamnya, proses belajar, flashcard, latihan, kuis, workspace, dan komunitas dirangkai dalam satu tempat. Bukan sekadar kumpulan fitur, tetapi ruang yang terus dibangun dan dikembangkan seiring perjalanan belajar.</p>
+    <p class="about-manifesto">“Tidak harus langsung sempurna. Yang penting terus belajar, berani mencoba, dan berkembang selangkah demi selangkah.”</p>
+    <div class="about-signature">BUILT WITH CURIOSITY · GROW WITH CONSISTENCY</div>
+   </div>
+  </article>
+ </section>
+</main>
+<footer><span>© <span id="year"></span> PRATAMA SPACE — Rendi Pratama</span><a href="index.html">Kembali ke beranda ↑</a></footer>
+<script>
+(()=> {
+ const feature=document.getElementById('aboutFeature');
+ if(!feature)return;
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce){feature.classList.add('is-visible');return;}
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){feature.classList.add('is-visible');observer.disconnect();}}),{threshold:.16});
+  observer.observe(feature);
+ }else{feature.classList.add('is-visible');}
+ if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+  feature.addEventListener('pointermove',event=>{
+   const rect=feature.getBoundingClientRect();
+   feature.style.setProperty('--spot-x',(event.clientX-rect.left)+'px');
+   feature.style.setProperty('--spot-y',(event.clientY-rect.top)+'px');
+  });
+ }
+})();
+</script>
+<script src="scripts/core/chrome.js" defer></script>
+</body>
+</html>
