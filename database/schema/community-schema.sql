@@ -9,6 +9,7 @@ create table if not exists public.profiles (
   bio varchar(240) not null default '',
   points integer not null default 0 check (points >= 0),
   level text not null default 'Pemula',
+  points_updated_at timestamptz not null default now(),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint profiles_username_format check (username ~ '^[a-z0-9_]{3,20}$'),
