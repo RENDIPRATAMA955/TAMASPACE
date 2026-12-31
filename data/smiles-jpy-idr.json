@@ -1,10 +1,10 @@
 {
-  "rate": 113.45,
+  "rate": 113.5,
   "base": "JPY",
   "quote": "IDR",
   "source": "Smiles Japan",
   "source_url": "https://www.smileswallet.com/japan/exchange-rates/jpy-to-idr/",
-  "source_updated": "2026 December 29, Tue 14:25",
-  "fetched_at_utc": "2026-12-29T20:21:30+00:00",
+  "source_updated": "2026 December 31, Thu 18:20",
+  "fetched_at_utc": "2026-12-31T10:07:14+00:00",
   "note": "Kurs publik Smiles; kurs transaksi final dapat berubah saat konfirmasi transfer di aplikasi."
 }
